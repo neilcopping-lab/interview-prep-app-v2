@@ -1,0 +1,50 @@
+/* Comquat brush strokes for the job seeker apps and the Opportunity Engine.
+   Same shapes and colours as Comquat for Recruiters. Decorative only: it sits
+   behind the content so text keeps its contrast, and it doesn't print. */
+:root{
+  --brush-orange:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M6 30C80 10 170 36 260 20S430 6 594 22L590 42C470 54 360 38 250 50S70 56 10 48Z' fill='%23FF8A1F'/%3E%3Cpath d='M30 20C140 10 260 18 380 12' stroke='%23FFC27F' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M120 50C240 44 380 48 520 42' stroke='%23E2650B' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M560 24C575 26 588 30 598 36' stroke='%23FF8A1F' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  --brush-green:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M4 34C120 16 220 40 330 24S500 12 596 26L592 44C480 52 380 38 270 52S90 56 8 50Z' fill='%233E9A5F'/%3E%3Cpath d='M60 24C200 16 330 22 470 18' stroke='%2385D19C' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  --brush-splash:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cpath d='M40 210C70 140 130 90 210 60C240 50 270 58 262 80C250 112 190 130 150 170S90 250 60 250C38 250 30 232 40 210Z' fill='%23FF8A1F'/%3E%3Cpath d='M120 250C160 210 220 190 270 196C286 198 290 214 276 222C240 242 190 246 140 262C118 268 106 262 120 250Z' fill='%233E9A5F'/%3E%3Cpath d='M70 120C100 96 140 80 170 76' stroke='%23E2650B' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3Cpath d='M180 40C200 30 226 26 246 30' stroke='%233E9A5F' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='238' cy='120' r='9' fill='%23FF8A1F'/%3E%3Ccircle cx='258' cy='142' r='5' fill='%233E9A5F'/%3E%3Ccircle cx='28' cy='270' r='6' fill='%23E2650B'/%3E%3C/svg%3E");
+  --brush-flick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath d='M4 46C70 30 150 16 296 6C230 22 150 40 10 56Z' fill='%23FF8A1F'/%3E%3C/svg%3E");
+  --brush-dab:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none'%3E%3Cpath d='M10 30C10 12 40 6 66 8S116 14 112 32 80 56 52 54 10 48 10 30Z' fill='%233E9A5F'/%3E%3Cpath d='M26 22C46 16 70 16 92 22' stroke='%2385D19C' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  --brush-swish:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80' preserveAspectRatio='none'%3E%3Cpath d='M6 70C40 20 120 2 194 14C130 18 60 40 18 76Z' fill='%23E2650B'/%3E%3Cpath d='M40 52C80 28 120 20 160 18' stroke='%23FFC27F' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  --brush-splat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Ccircle cx='20' cy='30' r='12' fill='%23FF8A1F'/%3E%3Ccircle cx='48' cy='20' r='6' fill='%233E9A5F'/%3E%3Ccircle cx='66' cy='40' r='8' fill='%23FF8A1F'/%3E%3Ccircle cx='90' cy='24' r='4' fill='%23E2650B'/%3E%3Ccircle cx='106' cy='44' r='5' fill='%233E9A5F'/%3E%3C/svg%3E");
+}
+
+/* A big painted sweep under the top bar, orange over green. */
+:is(.cqm, .site-header, header.topbar){position:relative;z-index:20}
+:is(.cqm, .site-header, header.topbar)::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-14px;height:18px;background:var(--brush-orange) center/100% 100% no-repeat;pointer-events:none;z-index:5}
+:is(.cqm, .site-header, header.topbar)::before{content:"";position:absolute;left:8%;right:24%;bottom:-24px;height:11px;background:var(--brush-green) center/100% 100% no-repeat;pointer-events:none;z-index:5}
+
+/* On the orange CV Rewrite hero, lead with green so the sweep shows. */
+body.fx-cv .cqm::after{background-image:var(--brush-green)}
+body.fx-cv .cqm::before{background-image:var(--brush-orange);filter:saturate(1.4) brightness(.85)}
+
+/* Coloured heroes: a big brush swish and a splat in a contrasting colour. */
+.fx-hero{position:relative;overflow:hidden}
+.fx-hero-in::after{content:"";position:absolute;right:6%;bottom:18px;width:min(340px,40%);height:120px;background:var(--brush-swish) center/100% 100% no-repeat;opacity:.9;pointer-events:none;z-index:0}
+.fx-hero-in::before{content:"";position:absolute;right:30%;top:22px;width:110px;height:54px;background:var(--brush-splat) center/contain no-repeat;opacity:.95;pointer-events:none;z-index:0}
+.fx-hero-in{position:static}
+.fx-hero-in > *{position:relative;z-index:1}
+body.fx-prep .fx-hero-in::after{background-image:var(--brush-orange);height:40px;bottom:40px;transform:rotate(-6deg)}
+.fx-hero-sm .fx-hero-in::after{width:min(220px,30%);height:70px;bottom:6px}
+.fx-hero-sm .fx-hero-in::before{display:none}
+
+/* Headings in the hero: the hand-drawn underline becomes a thick brush stroke. */
+.fx-hero h1::after{background:var(--brush-orange) left center/100% 100% no-repeat!important;height:20px!important;width:min(280px,65%)!important}
+
+/* Panels and cards: a different brush mark on each, painted behind the content. */
+:is(.panel, .card){position:relative;isolation:isolate}
+:is(.panel, .card)::after{content:"";position:absolute;top:6px;right:14px;width:70px;height:11px;background:var(--brush-orange) center/100% 100% no-repeat;pointer-events:none;z-index:-1}
+:is(.panel, .card):nth-child(5n+2)::after{left:auto;right:24px;top:auto;bottom:12px;width:120px;height:18px;background-image:var(--brush-green);transform:rotate(-2deg)}
+:is(.panel, .card):nth-child(5n+3)::after{width:44px;height:20px;background-image:var(--brush-dab);transform:rotate(8deg)}
+:is(.panel, .card):nth-child(5n+4)::after{right:12px;width:120px;height:12px;top:5px;background-image:var(--brush-flick);transform:rotate(-3deg)}
+:is(.panel, .card):nth-child(5n)::after{right:14px;top:4px;width:70px;height:34px;background-image:var(--brush-swish);transform:rotate(-10deg)}
+:is(.panel, .card) :is(.panel, .card)::after{display:none}
+
+/* Bold splashes of colour in the page corners, behind everything. */
+body::after{content:"";position:fixed;right:-60px;bottom:-60px;width:340px;height:340px;background:var(--brush-splash) center/contain no-repeat;opacity:.45;pointer-events:none;z-index:-1}
+body::before{content:"";position:fixed;left:-110px;top:45%;width:280px;height:280px;background:var(--brush-splash) center/contain no-repeat;opacity:.28;transform:rotate(160deg);pointer-events:none;z-index:-1}
+
+@media (max-width:640px){body::before{display:none}body::after{width:200px;height:200px;opacity:.35}.fx-hero-in::before{right:6%;top:auto;bottom:8px}.fx-hero-in::after{width:46%;opacity:.6}}
+@media print{:is(.cqm, .site-header, header.topbar)::after,:is(.cqm, .site-header, header.topbar)::before,.fx-hero-in::after,.fx-hero-in::before,:is(.panel, .card)::after,body::before,body::after{display:none}}

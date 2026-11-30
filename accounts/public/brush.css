@@ -13,7 +13,7 @@
 
 /* A big painted sweep under the top bar, orange over green. */
 :is(.cqm, .site-header, header.topbar){position:relative;z-index:20}
-:is(.cqm, .site-header, header.topbar)::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-14px;height:18px;background:var(--brush-orange) center/100% 100% no-repeat;pointer-events:none;z-index:5}
+:is(.cqm, .site-header, header.topbar)::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:18px;background:var(--brush-orange) center/100% 100% no-repeat;pointer-events:none;z-index:5}
 :is(.cqm, .site-header, header.topbar)::before{content:"";position:absolute;left:8%;right:24%;bottom:-24px;height:11px;background:var(--brush-green) center/100% 100% no-repeat;pointer-events:none;z-index:5}
 
 /* On the orange CV Rewrite hero, lead with green so the sweep shows. */

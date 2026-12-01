@@ -1,0 +1,39 @@
+/* The Comquat menu: the same on every Comquat page before you sign in
+   (1 Dec 2026). One copy of this file lives in each Comquat site. */
+.cqh{position:relative;z-index:30;background:#fff;border-bottom:1px solid #EFE6DA;font-family:"DM Sans",system-ui,-apple-system,sans-serif}
+.cqh *{box-sizing:border-box}
+.cqh-in{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px}
+.cqh-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none!important;line-height:1;flex:none}
+.cqh-brand img{height:34px;width:auto;display:block}
+.cqh-pill{display:inline-block;background:#FF8A1F;color:#17191C;font:800 11.5px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:999px;white-space:nowrap}
+.cqh[data-side="seekers"] .cqh-pill{background:#17191C;color:#fff}
+.cqh-menu{margin-left:auto;display:flex;align-items:center;gap:4px}
+.cqh-menu > a,.cqh-dd > button{font:600 15px/1 "DM Sans",system-ui,sans-serif;color:#17191C;text-decoration:none;background:none;border:0;padding:11px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.cqh-menu > a:hover,.cqh-dd > button:hover,.cqh-dd.open > button{background:#FFF3E2}
+.cqh-menu > a[aria-current="page"],.cqh-dd.here > button{box-shadow:inset 0 -3px 0 #FF8A1F;border-radius:6px}
+.cqh-menu > a.cqh-signin{background:#17191C;color:#fff;padding:11px 18px;margin-left:6px}
+.cqh-menu > a.cqh-signin:hover{background:#2E1534}
+.cqh-dd{position:relative}
+.cqh-dd > button svg{transition:transform .15s}
+.cqh-dd.open > button svg{transform:rotate(180deg)}
+.cqh-panel{display:none;position:absolute;left:0;top:calc(100% + 8px);min-width:300px;background:#fff;border:1px solid #EFE6DA;border-radius:16px;box-shadow:0 18px 40px -18px rgba(23,25,28,.35);padding:8px}
+.cqh-dd.open .cqh-panel{display:block}
+.cqh-panel a{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;text-decoration:none!important;color:#17191C}
+.cqh-panel a:hover,.cqh-panel a:focus{background:#FFF3E2}
+.cqh-panel .dot{flex:none;width:11px;height:11px;border-radius:50%;margin-top:4px}
+.cqh-panel b{display:block;font:700 15px/1.2 "DM Sans",system-ui,sans-serif}
+.cqh-panel small{display:block;font:400 13px/1.35 "DM Sans",system-ui,sans-serif;color:#5C5E66;margin-top:2px}
+.cqh-panel hr{border:0;border-top:1px solid #EFE6DA;margin:6px 4px}
+.cqh-burger{display:none;margin-left:auto;background:none;border:1px solid #EFE6DA;border-radius:12px;width:46px;height:42px;cursor:pointer;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.cqh-burger span{display:block;width:20px;height:2px;background:#17191C;border-radius:2px}
+@media (max-width:900px){
+  .cqh-burger{display:inline-flex}
+  .cqh-menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #EFE6DA;box-shadow:0 18px 30px -20px rgba(23,25,28,.4);flex-direction:column;align-items:stretch;padding:8px 14px 16px;gap:2px}
+  .cqh.open .cqh-menu{display:flex}
+  .cqh-menu > a,.cqh-dd > button{width:100%;justify-content:space-between;padding:14px 10px;font-size:16px}
+  .cqh-menu > a.cqh-signin{justify-content:center;margin:8px 0 0}
+  .cqh-panel{position:static;box-shadow:none;border:0;padding:0 0 6px 6px;min-width:0}
+  .cqh-pill{font-size:10.5px;padding:6px 9px}
+}
+@media (max-width:420px){.cqh-in{padding:10px 14px;gap:10px}.cqh-brand img{height:28px}}
+@media print{.cqh-burger,.cqh-menu{display:none!important}}

@@ -12,13 +12,13 @@
 }
 
 /* A big painted sweep under the top bar, orange over green. */
-:is(.cqm, .site-header, header.topbar){position:relative;z-index:20}
-:is(.cqm, .site-header, header.topbar)::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:18px;background:var(--brush-orange) center/100% 100% no-repeat;pointer-events:none;z-index:5}
-:is(.cqm, .site-header, header.topbar)::before{content:"";position:absolute;left:8%;right:24%;bottom:-24px;height:11px;background:var(--brush-green) center/100% 100% no-repeat;pointer-events:none;z-index:5}
+:is(.cqh, .cqm, .site-header, header.topbar){position:relative;z-index:20}
+:is(.cqh, .cqm, .site-header, header.topbar)::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:18px;background:var(--brush-orange) center/100% 100% no-repeat;pointer-events:none;z-index:5}
+:is(.cqh, .cqm, .site-header, header.topbar)::before{content:"";position:absolute;left:8%;right:24%;bottom:-24px;height:11px;background:var(--brush-green) center/100% 100% no-repeat;pointer-events:none;z-index:5}
 
 /* On the orange CV Rewrite hero, lead with green so the sweep shows. */
-body.fx-cv .cqm::after{background-image:var(--brush-green)}
-body.fx-cv .cqm::before{background-image:var(--brush-orange);filter:saturate(1.4) brightness(.85)}
+body.fx-cv .cqh::after, body.fx-cv .cqm::after{background-image:var(--brush-green)}
+body.fx-cv .cqh::before, body.fx-cv .cqm::before{background-image:var(--brush-orange);filter:saturate(1.4) brightness(.85)}
 
 /* Coloured heroes: a big brush swish and a splat in a contrasting colour. */
 .fx-hero{position:relative;overflow:hidden}
@@ -47,4 +47,4 @@ body::after{content:"";position:fixed;right:-60px;bottom:-60px;width:340px;heigh
 body::before{content:"";position:fixed;left:-110px;top:45%;width:280px;height:280px;background:var(--brush-splash) center/contain no-repeat;opacity:.28;transform:rotate(160deg);pointer-events:none;z-index:-1}
 
 @media (max-width:640px){body::before{display:none}body::after{width:200px;height:200px;opacity:.35}.fx-hero-in::before{right:6%;top:auto;bottom:8px}.fx-hero-in::after{width:46%;opacity:.6}}
-@media print{:is(.cqm, .site-header, header.topbar)::after,:is(.cqm, .site-header, header.topbar)::before,.fx-hero-in::after,.fx-hero-in::before,:is(.panel, .card)::after,body::before,body::after{display:none}}
+@media print{:is(.cqh, .cqm, .site-header, header.topbar)::after,:is(.cqh, .cqm, .site-header, header.topbar)::before,.fx-hero-in::after,.fx-hero-in::before,:is(.panel, .card)::after,body::before,body::after{display:none}}

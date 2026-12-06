@@ -6,7 +6,7 @@ const rateLimit = require("express-rate-limit");
 const multer = require("multer");
 const mammoth = require("mammoth");
 const pdfParse = require("pdf-parse");
-const { v4: uuid } = require("uuid");
+const uuid = () => require("crypto").randomUUID();
 
 const OpenAI = require("openai");
 const { generateReport } = require("./lib/reportGenerator");

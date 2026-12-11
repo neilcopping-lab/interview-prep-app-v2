@@ -211,12 +211,11 @@
     '.cqw-body{padding:24px 26px 22px}' +
     '.cqw-label{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--cqw-accent,#4b1d6b)}' +
     '.cqw-line{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:21px;line-height:1.45}' +
-    '.cqw-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}' +
-    '.cqw-count{font-size:13px;color:#6b6b78}' +
+    '.cqw-foot{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:22px}' +
     '.cqw-btn{min-height:44px;padding:0 22px;border:0;border-radius:999px;cursor:pointer;font:inherit;' +
       'font-size:16px;font-weight:600;background:var(--cqw-accent,#4b1d6b);color:#fff}' +
     '.cqw-btn:focus-visible{outline:3px solid #16161d;outline-offset:3px}' +
-    '@media (prefers-color-scheme:dark){.cqw-card{background:#1c1c24;color:#f2f2f5}.cqw-count{color:#a3a3b0}' +
+    '@media (prefers-color-scheme:dark){.cqw-card{background:#1c1c24;color:#f2f2f5}' +
       '.cqw-label{color:#fff;opacity:.8}.cqw-btn:focus-visible{outline-color:#fff}}' +
     '@keyframes cqw-fade{from{opacity:0}}@keyframes cqw-rise{from{opacity:0;transform:translateY(16px)}}' +
     '@media (prefers-reduced-motion:reduce){.cqw-wrap,.cqw-card{animation:none}}';
@@ -242,14 +241,13 @@
       '<div class="cqw-card" role="dialog" aria-modal="true" aria-labelledby="cqw-hello" aria-describedby="cqw-line">' +
         '<div class="cqw-top"><h2 class="cqw-hello" id="cqw-hello"></h2><p class="cqw-sub"></p></div>' +
         '<div class="cqw-body"><p class="cqw-label"></p><p class="cqw-line" id="cqw-line"></p>' +
-          '<div class="cqw-foot"><span class="cqw-count"></span>' +
+          '<div class="cqw-foot">' +
           '<button type="button" class="cqw-btn">Let’s go</button></div></div></div>';
     if (opts.accent) wrap.style.setProperty('--cqw-accent', opts.accent);
     wrap.querySelector('.cqw-hello').textContent = g.hello;
     wrap.querySelector('.cqw-sub').textContent = g.sub;
     wrap.querySelector('.cqw-label').textContent = item.label;
     wrap.querySelector('.cqw-line').textContent = item.text;
-    wrap.querySelector('.cqw-count').textContent = opts.showCount === false ? '' : item.played + ' of ' + item.total;
 
     function close() {
       wrap.remove();

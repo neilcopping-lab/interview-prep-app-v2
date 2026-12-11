@@ -22,6 +22,7 @@
 const path = require("path");
 const express = require("express");
 const { createServerClient, parseCookieHeader, serialize } = require("@supabase/ssr");
+const welcomeBag = require("./welcomeBag");
 const { createClient } = require("@supabase/supabase-js");
 const resendTopics = require("./resendTopics");
 const documents = require("./documents");
@@ -200,7 +201,7 @@ function mountAccounts(app, opts = {}) {
       if (data && data.user && await mfa.pending(req.sb, data.user)) req.mfaPending = { id: data.user.id, email: data.user.email };
       else if (data && data.user) {
         const meta = data.user.user_metadata || {};
-        req.user = { id: data.user.id, email: data.user.email, aiLevel: aiLevel.clean(meta.ai_level), aiNudgeSeen: Boolean(meta.ai_nudge_seen) };
+        req.user = { id: data.user.id, email: data.user.email, aiLevel: aiLevel.clean(meta.ai_level), aiNudgeSeen: Boolean(meta.ai_nudge_seen), welcomeBag: meta.welcome_bag || null };
         inactive.touch(adminClient(), req.user.id); // once a day at most
       }
     } catch (_) { /* treat as signed out */ }
@@ -250,6 +251,23 @@ function mountAccounts(app, opts = {}) {
       aiLevel: req.user.aiLevel,
       aiNudgeSeen: req.user.aiNudgeSeen,
     });
+  });
+
+  // ---- the welcome card (account/welcome.js; Neil, 11 Dec 2026) --------------
+  // A greeting and one of 100 lines each time someone signs in or reopens a
+  // Comquat app. Their place in the run of 100 is kept in the account's own
+  // settings, so it carries across CV Rewrite, Interview Prep and every device.
+  api.get("/welcome", needUser, (req, res) => {
+    res.set("Cache-Control", "no-store");
+    res.json({ bag: welcomeBag.clean(req.user.welcomeBag) });
+  });
+  api.post("/welcome", writeLimit, requireJson, needUser, async (req, res) => {
+    const raw = (req.body || {}).bag;
+    const bag = welcomeBag.clean(raw);
+    if (raw !== null && !bag) return res.status(400).json({ error: "That isn't a welcome list." });
+    const { error } = await req.sb.auth.updateUser({ data: { welcome_bag: bag } });
+    if (error) return res.status(400).json({ error: friendly(error) });
+    res.json({ ok: true });
   });
 
   // ---- create an account ---------------------------------------------------

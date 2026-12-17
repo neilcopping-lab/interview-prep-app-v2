@@ -5,8 +5,8 @@
    lk-purple, lk-red, lk-lime or lk-green. Text on every colour is at least 4.5 to 1. */
 html body.lk{--top:#FF5C93;--on:#2A0A18;--head:#2A0A18;--ink:#2A0A18;--tint:#FFF0F5;--line:#F3C6D7;--deep:#A80F4C;--soft:#6B4A58;--pale:#FFE1EB;--edge:#B58A9B;--go:#2A0A18;--goon:#fff;--w:1080px}
 html body.lk-orange{--top:#FF8A1F;--on:#2A1400;--head:#2A1400;--ink:#2A1400;--tint:#FFF5EA;--line:#F3D3B0;--deep:#964000;--soft:#654A33;--pale:#FFE8CF;--edge:#B08A66;--go:#2A1400;--goon:#fff}
-html body.lk-purple{--top:linear-gradient(100deg,#7C3AED,#B833B2);--on:#fff;--head:#fff;--ink:#22093F;--tint:#F8F3FF;--line:#DCCBFA;--deep:#6D28D9;--soft:#574A6B;--pale:#EDE3FF;--edge:#9A84BD;--go:#fff;--goon:#22093F}
-html body.lk-purple.pitch,html body.lk-red{--top:linear-gradient(100deg,#CF2138,#3A0A12);--on:#fff;--head:#fff;--ink:#2B0509;--tint:#FFF3F4;--line:#F2C6CB;--deep:#AD152A;--soft:#66484C;--pale:#FFE0E4;--edge:#B58388;--go:#fff;--goon:#2B0509}
+html body.lk-purple{--top:linear-gradient(90deg,#7C3AED,#B833B2);--on:#fff;--head:#fff;--ink:#22093F;--tint:#F8F3FF;--line:#DCCBFA;--deep:#6D28D9;--soft:#574A6B;--pale:#EDE3FF;--edge:#9A84BD;--go:#fff;--goon:#22093F}
+html body.lk-purple.pitch,html body.lk-red{--top:linear-gradient(90deg,#CF2138,#3A0A12);--on:#fff;--head:#fff;--ink:#2B0509;--tint:#FFF3F4;--line:#F2C6CB;--deep:#AD152A;--soft:#66484C;--pale:#FFE0E4;--edge:#B58388;--go:#fff;--goon:#2B0509}
 html body.lk-lime{--top:#17191C;--on:#fff;--head:#E6FF1A;--ink:#17191C;--tint:#FBFCF1;--line:#DFE4BC;--deep:#17191C;--soft:#54584A;--pale:#F2FBB4;--edge:#8D9272;--go:#E6FF1A;--goon:#17191C}
 html body.lk-green{--top:#1F6B45;--on:#fff;--head:#fff;--ink:#0B2417;--tint:#F1F8F3;--line:#C3DFCD;--deep:#17573A;--soft:#44564B;--pale:#DCEFE3;--edge:#7F9C8A;--go:#fff;--goon:#0B2417}
 /* older names, so anything coloured from them follows */
@@ -129,4 +129,11 @@ html body.lk.lk.lk main .chips-start button,html body.lk.lk.lk .fix-panel{border
 html body.lk.lk.lk .yo-tag{background:none!important;color:var(--soft)!important;padding:0!important;text-transform:none!important;letter-spacing:0!important;font-size:15px!important}
 html body.lk.lk.lk main :is(#sizeRow,#palRow,.filters,.cvx-f) button{border-radius:999px!important}html body.lk.lk.lk main #sizeRow button[aria-pressed=true]{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
 html body.lk.lk.lk main label.check{background:#fff!important;border:2px solid var(--line)!important;border-radius:14px!important;padding:12px 14px!important}html body.lk.lk.lk main label.check:has(input:checked){background:var(--pale)!important;border-color:var(--ink)!important}
+/* landing pages */
+html body.lk.lk.lk.fx-landing main p>.btn{margin:0 6px 10px 0!important}
+html body.lk.lk.lk.fx-landing main>section:not(.hero){padding:44px 0!important}html body.lk.lk.lk.fx-landing main>section:last-child{padding-bottom:72px!important}
+html body.lk.lk.lk main .whatlist{gap:12px!important}html body.lk.lk.lk main .whatlist p{margin:0!important}
+html body.lk.lk.lk main .tile .n{min-width:0!important;width:auto!important;height:auto!important;padding:0!important;font-size:30px!important;justify-content:flex-start!important}
+html body.lk.lk.lk.fx-landing main .btn{padding:13px 24px!important;font-size:17px!important}html body.lk.lk.lk .safe .ai-note{padding:14px 16px!important;margin:16px 0 0!important}
+html body.lk.lk.lk .footer :is(a,h4){text-transform:none!important;letter-spacing:0!important;font-size:15px!important}
 @media (max-width:640px){html body.lk.lk.lk .yo-val{grid-template-columns:1fr}html body.lk.lk.lk :is(.fx-hero-in,.hero-in,.yo-band .wrap,section.hero .wrap){padding:22px 20px 32px!important}html body.lk.lk.lk .cqh-in{padding:12px 20px!important}html body.lk.lk.lk .cq-head{padding:14px 20px 0!important}html body.lk.lk.lk :is(.fx-hero,.hero,.yo-band) :is(p,.lead,.lede,.fx-lede,.hero-lede){font-size:17.5px!important}html body.lk.lk.lk :is(.panel,main .card,.step,.starter){padding:20px 18px!important}html body.lk.lk.lk .fx-wrap,html body.lk.lk.lk .mcv-main,html body.lk.lk.lk .yo-main,html body.lk.lk.lk main .wrap,html body.lk.lk.lk.fx-account main,html body.lk.lk.lk.fx-legal main{padding-left:20px!important;padding-right:20px!important}}

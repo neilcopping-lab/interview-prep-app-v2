@@ -126,6 +126,14 @@ app.use((req, res, next) => identityShield.run(() => {
     emails: [b.candidateEmail, b.email, req.user && req.user.email],
   };
 }, next));
+// The front door is the landing page and the tool is /app.html. Older links into the tool
+// (a job from the job hunt, coming back from a payment) carry something after the "?", so
+// they go straight through.
+app.get(["/", "/index.html"], (req, res, next) => {
+  const q = req.originalUrl.indexOf("?");
+  if (/(^|&)(job|paid|canceled|session_id)=/.test(q < 0 ? "" : req.originalUrl.slice(q + 1))) return res.redirect(302, "/app.html" + req.originalUrl.slice(q));
+  next();
+});
 app.use(express.static(path.join(__dirname, "public")));
 
 // Comquat accounts: one login for CV Rewrite + Interview Prep. Lives in

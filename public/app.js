@@ -193,7 +193,7 @@ on("toStep2", "click", async () => {
     if ($("questionStatus")) $("questionStatus").textContent = "Please add both a job description and your CV before continuing.";
     return;
   }
-  // A valid email and an explicit tick against the Privacy & Data Notice
+  // A valid email and an explicit tick against the Privacy notice
   // are both required before we generate anything, this is deliberately
   // checked here, not just left to the server, so the candidate sees a
   // clear reason immediately rather than a generic error.
@@ -203,7 +203,7 @@ on("toStep2", "click", async () => {
     return;
   }
   if (!agreedToPrivacy) {
-    if ($("consentStatus")) $("consentStatus").textContent = "Please tick the box agreeing to the Privacy & Data Notice to continue.";
+    if ($("consentStatus")) $("consentStatus").textContent = "Please tick the box agreeing to the Privacy notice to continue.";
     return;
   }
   if ($("consentStatus")) $("consentStatus").textContent = "";

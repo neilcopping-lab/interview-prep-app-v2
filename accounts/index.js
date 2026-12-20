@@ -183,6 +183,24 @@ function mountAccounts(app, opts = {}) {
   const authLimit = limiter(10, 15 * 60 * 1000);
   const writeLimit = limiter(60, 15 * 60 * 1000);
 
+  // One account home (Neil, 20 Dec 2026). The account pages that used to live
+  // here were an old copy with the old menu. The sign-in cookie is shared
+  // across .the-common-people.com, so send people to the real My account on
+  // the CV app, keeping any ?next= so they still come back here afterwards.
+  // CSS, JS and images stay served here: the sign-up pop-up still uses them.
+  const ACCOUNT_HOME = (process.env.ACCOUNT_HOME_URL || "https://cv.the-common-people.com/account").replace(/\/$/, "");
+  app.get([pagesPath, pagesPath + "/", pagesPath + "/index.html", pagesPath + "/index", pagesPath + "/me.html", pagesPath + "/me", pagesPath + "/reset.html", pagesPath + "/reset"], (req, res) => {
+    const page = req.path.replace(pagesPath, "").replace(/^\/?(index)?(\.html)?$/, "/");
+    // A next= that's a path on this app has to become a full address, or the
+    // CV app would read it as one of its own pages.
+    const q = new URLSearchParams(req.query);
+    const nx = q.get("next");
+    if (nx && nx.startsWith("/") && !nx.startsWith("//") && !nx.startsWith(pagesPath)) q.set("next", "https://" + req.get("host") + nx);
+    if (nx && nx.startsWith(pagesPath)) q.delete("next");
+    const qs = q.toString() ? "?" + q.toString() : "";
+    res.redirect(302, ACCOUNT_HOME + (page === "/" ? "/" : page.replace(/\.html$/, "") + ".html") + qs);
+  });
+
   // Pages (HTML, CSS, JS). No inline scripts, so a strict security policy is fine.
   app.use(pagesPath, express.static(path.join(__dirname, "public"), { extensions: ["html"], maxAge: "10m" }));
 

@@ -219,6 +219,31 @@ app.post("/api/questions", costlyActionLimiter, async (req, res) => {
 // network), it degrades the same way rather than erroring out, the
 // candidate can always just type instead.
 // -------------------------------------------------------------------------
+// ─── Ask Comquat (Neil, 20 Dec 2026) ────────────────────────────────────────
+// Help using the tools, on every job seeker page. Full help and Essentials
+// only; with Off the page shows the written guide and this is never called.
+const askComquat = require("./lib/askComquat");
+const aiClients = require("./lib/aiClients");
+const askLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 40, standardHeaders: true, legacyHeaders: false, message: { error: "That's a lot of questions for one hour. Have a look at the written answers, or try again a bit later." } });
+askComquat.useModel(({ system, prompt, maxTokens }) => aiClients.claudeText(`${system}\n\n${prompt}`, { maxTokens }));
+app.get("/api/ask-comquat/guide", (req, res) => {
+  res.set("Cache-Control", "public, max-age=600");
+  res.json({ guide: askComquat.GUIDE.map(([topic, q, a]) => ({ topic, q, a })) });
+});
+app.post("/api/ask-comquat", askLimiter, async (req, res) => {
+  if (!req.is("application/json")) return res.status(415).json({ error: "Please send JSON." });
+  if (!aiLevel.gate(req, res, "core", "Ask Comquat")) return;
+  if (!aiClients.hasAnthropic()) return res.status(503).json({ error: "Ask Comquat is resting just now. The written answers below should help." });
+  try {
+    const reply = await askComquat.answer({ question: req.body.question, history: req.body.history, page: req.body.page });
+    res.json({ ok: true, reply });
+  } catch (e) {
+    if (e.status) return res.status(e.status).json({ error: e.message });
+    console.error("[ask-comquat]", e.message);
+    res.status(500).json({ error: "Sorry, I couldn't answer just now. Try again in a minute, or have a look at the written answers." });
+  }
+});
+
 app.post("/api/transcribe", costlyActionLimiter, (req, res, next) => (aiLevel.gate(req, res, "core", "", GUIDE_PREP) ? next() : null), upload.single("audio"), async (req, res) => {
   const filePath = req.file && req.file.path;
   if (!hasOpenAI()) {

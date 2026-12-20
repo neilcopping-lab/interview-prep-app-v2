@@ -201,7 +201,7 @@ function mountAccounts(app, opts = {}) {
       if (data && data.user && await mfa.pending(req.sb, data.user)) req.mfaPending = { id: data.user.id, email: data.user.email };
       else if (data && data.user) {
         const meta = data.user.user_metadata || {};
-        req.user = { id: data.user.id, email: data.user.email, aiLevel: aiLevel.clean(meta.ai_level), aiNudgeSeen: Boolean(meta.ai_nudge_seen), welcomeBag: meta.welcome_bag || null };
+        req.user = { id: data.user.id, email: data.user.email, aiLevel: aiLevel.clean(meta.ai_level), aiNudgeSeen: Boolean(meta.ai_nudge_seen), aiCardOff: Boolean(meta.ai_card_off), welcomeBag: meta.welcome_bag || null };
         inactive.touch(adminClient(), req.user.id); // once a day at most
       }
     } catch (_) { /* treat as signed out */ }
@@ -250,7 +250,25 @@ function mountAccounts(app, opts = {}) {
       wording: WORDING,
       aiLevel: req.user.aiLevel,
       aiNudgeSeen: req.user.aiNudgeSeen,
+      aiCardOff: req.user.aiCardOff,
     });
+  });
+
+  // ---- how much AI they want, from the card at the start of each tool -------
+  // (Neil, 20 Dec 2026). Same account setting as My account on the CV site.
+  api.post("/ai-level", writeLimit, requireJson, needUser, async (req, res) => {
+    const level = String((req.body || {}).level || "");
+    if (!aiLevel.LEVELS.includes(level)) return res.status(400).json({ error: "Please choose Full help, Essentials only or Off." });
+    const { error } = await req.sb.auth.updateUser({ data: { ai_level: level } });
+    if (error) return res.status(400).json({ error: friendly(error) });
+    res.json({ ok: true, aiLevel: level });
+  });
+  // "Don't ask me again" on that card.
+  api.post("/ai-card", writeLimit, requireJson, needUser, async (req, res) => {
+    const off = (req.body || {}).off === true;
+    const { error } = await req.sb.auth.updateUser({ data: { ai_card_off: off } });
+    if (error) return res.status(400).json({ error: friendly(error) });
+    res.json({ ok: true, aiCardOff: off });
   });
 
   // ---- the welcome card (account/welcome.js; Neil, 11 Dec 2026) --------------

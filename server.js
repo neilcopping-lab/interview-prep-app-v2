@@ -268,7 +268,9 @@ app.post("/api/transcribe", costlyActionLimiter, (req, res, next) => (aiLevel.ga
     const transcription = await client.audio.transcriptions.create({
       file: uploadFile,
       model: TRANSCRIBE_MODEL,
-    });
+      // No automatic second go: the openai package would send the same, already
+      // used up, file again and wait for ever. The person can press record again.
+    }, { maxRetries: 0, timeout: 60000 });
     res.json({ text: (transcription.text || "").trim() });
   } catch (err) {
     console.error("[/api/transcribe] falling back:", err.message);

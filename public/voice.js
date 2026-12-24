@@ -1,7 +1,7 @@
-/* Comquat voice answers: a "Record answer" button under every answer box.
+/* voice answers: a "Record answer" button under every answer box.
  *
  * Neil wants talking to be an option everywhere someone is asked to write an
- * answer, on every Comquat app. Some boxes already have their own button
+ * answer, on every app. Some boxes already have their own button
  * (CV Rewrite step 2, the CV Builder, Beyond the Obvious); this adds one to
  * every other answer box, including ones added to the page later.
  *

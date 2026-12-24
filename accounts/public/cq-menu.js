@@ -1,4 +1,4 @@
-/* The Comquat menu: dropdowns and the phone burger (1 Dec 2026). */
+/* The Com'mon People menu: dropdowns and the phone burger (1 Dec 2026). */
 (function () {
   "use strict";
   function wire(h) {

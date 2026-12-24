@@ -1,4 +1,4 @@
-/* Comquat account pages. Tokens from the Comquat Brand design system:
+/* Com’mon People account pages. Tokens from our brand design system:
    leaf #1F6B45, leaf-light #3E9A5F, kumquat #FF8A1F, kumquat-text #B44E00,
    ink #17191C, peel #FFF3E2, pith #E9DCC8, muted #5B5F66. */
 :root{--leaf:#1F6B45;--leaf2:#3E9A5F;--kq:#FF8A1F;--kqt:#B44E00;--ink:#17191C;--peel:#FFF3E2;--pith:#E9DCC8;--muted:#5B5F66;--err:#A8321E}
@@ -77,7 +77,7 @@ a.tool:hover{border-color:var(--leaf);box-shadow:0 4px 14px rgba(31,107,69,.12)}
 footer{text-align:center;font-size:13.5px;color:var(--muted);padding:0 20px 40px}
 @media (max-width:560px){.card{padding:20px}.tabs{width:100%}.tabs button{flex:1;padding:8px 10px}}
 .sep{border:0;border-top:1px solid var(--pith);margin:24px 0}
-/* Nov 2026: the menu now carries "Comquat for Job Seekers" and "Comquat for Recruiters", plus
+/* Nov 2026: the menu now carries "The Com’mon People" and "Commercial for Recruiters", plus
    Sign in, or My account and Sign out. A touch tighter on tablets and laptops so it all stays on
    one line. Phones (760px and under) keep the swipeable menu. */
 @media (min-width:761px) and (max-width:899px){html body header.cq-head nav{gap:8px 8px!important;font-size:11px!important;letter-spacing:0!important}}

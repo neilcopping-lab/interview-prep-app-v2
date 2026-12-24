@@ -669,7 +669,7 @@ function coverBannerHtml(r) {
       ${img}
       <div class="cover-banner-text">
         <div class="cover-banner-title">Interview Preparation Report</div>
-        <div class="cover-banner-brand">Produced by Comquat Interview Prep</div>
+        <div class="cover-banner-brand">Produced by Interview Prep</div>
         <div class="cover-banner-name">${r.candidateName || "Your"}</div>
         <div class="cover-banner-sub">Interview Prep: ${r.companyName || "Your Role"}</div>
       </div>
@@ -930,7 +930,7 @@ on("confirmBooking", "click", async () => {
 });
 
 // ---- Signed-in bar and prefill (UX review, Nov 2026) --------------------------------
-// One Comquat login across CV Rewrite and Interview Prep: if you're signed in,
+// One Com’mon People login across CV Rewrite and Interview Prep: if you're signed in,
 // say so, link to My account, and fill in your name and email so you don't retype them.
 (function () {
   function onReady(fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); }

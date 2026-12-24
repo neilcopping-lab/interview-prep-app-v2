@@ -1,4 +1,4 @@
-// Closing Comquat accounts that haven't been used for three years.
+// Closing Com’mon People accounts that haven't been used for three years.
 //
 // The privacy notice promises: "If you don't sign in for three years, we'll
 // email you a month before closing your account, and then delete it."
@@ -39,10 +39,10 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 function shell(inner) {
   return `<div style="background:#FFF3E2;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;color:#17191C">
   <div style="max-width:520px;margin:0 auto;background:#ffffff;border:1px solid #E9DCC8;border-radius:16px;padding:32px">
-    <p style="margin:0 0 24px"><img src="https://cv.the-common-people.com/img/comquat-logo-email.png" width="150" height="39" alt="Comquat" style="display:inline-block;border:0;vertical-align:middle"> <span style="font-size:11px;letter-spacing:2px;background:#17191C;color:#FFF3E2;padding:4px 10px;border-radius:99px;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-weight:bold">ACCOUNT</span></p>
+    <p style="margin:0 0 24px"><img src="https://cv.the-common-people.com/img/tcp-logo-email.png" width="133" height="50" alt="The Com’mon People" style="display:inline-block;border:0;vertical-align:middle"> <span style="font-size:11px;letter-spacing:2px;background:#17191C;color:#FFF3E2;padding:4px 10px;border-radius:99px;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-weight:bold">ACCOUNT</span></p>
     ${inner}
     ${SPAM_HTML}
-    <p style="font-size:13px;line-height:1.5;color:#5B5F66;margin:24px 0 0;border-top:1px solid #E9DCC8;padding-top:16px">Comquat is part of The Com'mon People, run by Comquat Ventures UK Ltd. You're getting this because you have a Comquat account with this email address.</p>
+    <p style="font-size:13px;line-height:1.5;color:#5B5F66;margin:24px 0 0;border-top:1px solid #E9DCC8;padding-top:16px">The Com’mon People is run by Comquat Ventures UK Ltd. You're getting this because you have a Com’mon People account with this email address.</p>
   </div>
 </div>`;
 }
@@ -52,39 +52,39 @@ function warningEmail(name, closeOn) {
   const hi = name ? `Hi ${esc(name.split(/\s+/)[0])},` : "Hi,";
   const date = ukDate(closeOn);
   return {
-    subject: `Your Comquat account will close on ${date}`,
+    subject: `Your Com’mon People account will close on ${date}`,
     html: shell(
       `<h1 style="font-size:24px;line-height:1.2;margin:0 0 14px">We haven't seen you for a while</h1>` +
       P(hi) +
-      P(`It's been nearly three years since you last used your Comquat account. We don't hang on to people's details for longer than we need to, so we close accounts that haven't been used for three years.`) +
+      P(`It's been nearly three years since you last used your Com’mon People account. We don't hang on to people's details for longer than we need to, so we close accounts that haven't been used for three years.`) +
       P(`Yours will close on <strong>${date}</strong>, and everything in it will be deleted, including your master CV and any saved CVs, cover letters and prep reports.`) +
       P(`<strong>Want to keep it?</strong> Just sign in before then and it stays open. That's all you need to do.`) +
       `<p style="margin:8px 0 24px"><a href="${ACCOUNT_URL}" style="display:inline-block;background:#1F6B45;color:#FFF3E2;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 24px;border-radius:6px">Sign in and keep my account</a></p>` +
       P(`<strong>Happy for it to go?</strong> You don't need to do anything. If you'd like a copy of your documents first, sign in and use Download my data on your account page.`)
     ),
     text:
-      `${hi}\n\nIt's been nearly three years since you last used your Comquat account. We don't hang on to people's details for longer than we need to, so we close accounts that haven't been used for three years.\n\n` +
+      `${hi}\n\nIt's been nearly three years since you last used your Com’mon People account. We don't hang on to people's details for longer than we need to, so we close accounts that haven't been used for three years.\n\n` +
       `Yours will close on ${date}, and everything in it will be deleted, including your master CV and any saved CVs, cover letters and prep reports.\n\n` +
       `Want to keep it? Just sign in before then and it stays open: ${ACCOUNT_URL}\n\n` +
       `Happy for it to go? You don't need to do anything. If you'd like a copy of your documents first, sign in and use Download my data on your account page.\n\n` +
-      `Comquat is part of The Com'mon People, run by Comquat Ventures UK Ltd.`,
+      `The Com’mon People is run by Comquat Ventures UK Ltd.`,
   };
 }
 
 function closedEmail(name) {
   const hi = name ? `Hi ${esc(name.split(/\s+/)[0])},` : "Hi,";
   return {
-    subject: "Your Comquat account has been closed",
+    subject: "Your Com’mon People account has been closed",
     html: shell(
       `<h1 style="font-size:24px;line-height:1.2;margin:0 0 14px">Your account has been closed</h1>` +
       P(hi) +
-      P(`As we said in our email last month, your Comquat account hadn't been used for three years, so we've closed it and deleted everything in it, including your master CV and saved documents. We've also taken you off the Comquat emails you'd ticked.`) +
+      P(`As we said in our email last month, your Com’mon People account hadn't been used for three years, so we've closed it and deleted everything in it, including your master CV and saved documents. We've also taken you off the emails you'd ticked.`) +
       P(`You're always welcome back. You can make a new free account whenever you like.`) +
       `<p style="margin:8px 0 8px"><a href="${SIGNUP_URL}" style="display:inline-block;background:#1F6B45;color:#FFF3E2;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 24px;border-radius:6px">Make a new account</a></p>`
     ),
     text:
-      `${hi}\n\nAs we said in our email last month, your Comquat account hadn't been used for three years, so we've closed it and deleted everything in it, including your master CV and saved documents. We've also taken you off the Comquat emails you'd ticked.\n\n` +
-      `You're always welcome back. You can make a new free account whenever you like: ${SIGNUP_URL}\n\nComquat is part of The Com'mon People, run by Comquat Ventures UK Ltd.`,
+      `${hi}\n\nAs we said in our email last month, your Com’mon People account hadn't been used for three years, so we've closed it and deleted everything in it, including your master CV and saved documents. We've also taken you off the emails you'd ticked.\n\n` +
+      `You're always welcome back. You can make a new free account whenever you like: ${SIGNUP_URL}\n\nThe Com’mon People is run by Comquat Ventures UK Ltd.`,
   };
 }
 
@@ -95,7 +95,7 @@ async function sendViaResend(to, msg) {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.ACCOUNT_EMAIL_FROM || process.env.RESEND_FROM || "Comquat <cv@the-common-people.com>",
+      from: process.env.ACCOUNT_EMAIL_FROM || process.env.RESEND_FROM || "The Com’mon People <cv@the-common-people.com>",
       to: [to], subject: msg.subject, html: msg.html, text: withSpamText(msg.text),
     }),
   });

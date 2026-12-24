@@ -1,19 +1,18 @@
-/* The Comquat menu: the same on every Comquat page before you sign in
-   (1 Dec 2026). One copy of this file lives in each Comquat site. */
+/* The Com'mon People menu: the same on every site and app (24 Dec 2026). */
 .cqh{position:relative;z-index:30;background:#fff;border-bottom:1px solid #EFE6DA;font-family:"DM Sans",system-ui,-apple-system,sans-serif}
 .cqh *{box-sizing:border-box}
-.cqh-in{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px}
+.cqh-in{max-width:1200px;margin:0 auto;padding:12px max(4vw,18px);display:flex;align-items:center;gap:18px}
 .cqh-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none!important;line-height:1;flex:none}
-.cqh-brand img{height:34px;width:auto;display:block}
+.cqh-brand img{height:48px;width:auto;display:block}
 .cqh-pill{display:inline-block;background:#FF8A1F;color:#17191C;font:800 11.5px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:999px;white-space:nowrap}
 .cqh[data-side="seekers"] .cqh-pill{background:#17191C;color:#fff}
 .cqh-menu{margin-left:auto;display:flex;align-items:center;gap:4px}
 .cqh-menu > a,.cqh-dd > button{font:600 15px/1 "DM Sans",system-ui,sans-serif;color:#17191C;text-decoration:none;background:none;border:0;padding:11px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .cqh-menu > a:hover,.cqh-dd > button:hover,.cqh-dd.open > button{background:#FFF3E2}
 /* No line under the current page (Neil, 7 Dec 2026): it shows in bold instead. */
-.cqh-menu > a[aria-current="page"],.cqh-dd.here > button{box-shadow:none!important;font-weight:800}
-.cqh-menu > a.cqh-signin{background:#17191C;color:#fff;padding:11px 18px;margin-left:6px}
-.cqh-menu > a.cqh-signin:hover{background:#2E1534}
+.cqh-menu > a[aria-current="page"],.cqh-menu > .cqh-dd.here > button{box-shadow:none!important;font-weight:800}
+.cqh-menu > .cqh-signin{background:#17191C;color:#fff;padding:11px 18px;margin-left:6px;border:0;border-radius:999px;font:700 15px/1.1 "DM Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.cqh-menu > a.cqh-signin:hover{background:#33373D}
 .cqh-dd{position:relative}
 .cqh-dd > button svg{transition:transform .15s}
 .cqh-dd.open > button svg{transform:rotate(180deg)}
@@ -27,17 +26,17 @@
 .cqh-panel hr{border:0;border-top:1px solid #EFE6DA;margin:6px 4px}
 .cqh-burger{display:none;margin-left:auto;background:none;border:1px solid #EFE6DA;border-radius:12px;width:46px;height:42px;cursor:pointer;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
 .cqh-burger span{display:block;width:20px;height:2px;background:#17191C;border-radius:2px}
-@media (max-width:1200px){
+@media (max-width:940px){
   .cqh-burger{display:inline-flex}
   .cqh-menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #EFE6DA;box-shadow:0 18px 30px -20px rgba(23,25,28,.4);flex-direction:column;align-items:stretch;padding:8px 14px 16px;gap:2px}
   .cqh.open .cqh-menu{display:flex}
   .cqh-menu > a,.cqh-dd > button{width:100%;justify-content:space-between;padding:14px 10px;font-size:16px}
-  .cqh-menu > a.cqh-signin{justify-content:center;margin:8px 0 0}
+  .cqh-menu > .cqh-signin{justify-content:center;margin:8px 0 0}
   .cqh-panel{position:static;box-shadow:none;border:0;padding:0 0 6px 6px;min-width:0}
   .cqh-pill{font-size:10.5px;padding:6px 9px}
 }
-@media (max-width:420px){.cqh-in{padding:10px 14px;gap:10px}.cqh-brand img{height:28px}}
+@media (max-width:420px){.cqh-in{padding:10px 14px;gap:10px}.cqh-brand img{height:44px}}
 @media print{.cqh-burger,.cqh-menu{display:none!important}}
 .cqh-soon{display:inline-block;font:800 10px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#DDE9D5;color:#14341F;padding:4px 6px;border-radius:999px;margin-left:2px}
-/* Five sites in the menu (7 Dec 2026): a little tighter on mid-sized screens. */
-@media (min-width:1201px){.cqh-in{gap:12px}.cqh-menu > a,.cqh-dd > button{padding:11px 9px;font-size:14.5px}}
+.cqh-panel{z-index:40}.cqh-dd:nth-of-type(3) .cqh-panel{left:auto;right:0}@media(max-width:940px){.cqh-panel{right:auto}}
+.cqh :focus-visible{outline:3px solid #1F6B45;outline-offset:2px}

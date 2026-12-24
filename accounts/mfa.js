@@ -1,4 +1,4 @@
-// Two-step sign-in for Comquat Job Seekers, using Supabase's own
+// Two-step sign-in for The Com’mon People, using Supabase's own
 // authenticator-app support (TOTP).
 //
 // It's the person's choice, switched on in My account > Settings. Once on,
@@ -48,7 +48,7 @@ async function enroll(sb) {
   if (all.some((x) => x.status === "verified")) return { error: "Two-step sign-in is already on." };
   // Clear out any set-up that was started and never finished.
   for (const f of all) await sb.auth.mfa.unenroll({ factorId: f.id }).catch(() => {});
-  const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: `Comquat ${new Date().toISOString().slice(0, 16)}`, issuer: "Comquat" });
+  const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: `The Com’mon People ${new Date().toISOString().slice(0, 16)}`, issuer: "The Com’mon People" });
   if (error || !data) { console.error("[mfa] enroll:", error && error.message); return { error: "Two-step sign-in isn't available just now. Please try again later." }; }
   return { factorId: data.id, qr: data.totp && data.totp.qr_code, secret: data.totp && data.totp.secret, uri: data.totp && data.totp.uri };
 }
@@ -57,7 +57,7 @@ async function confirm(sb, factorId, code) {
   const c = cleanCode(code);
   if (c.length !== 6) return { error: "Type the six-digit code from your authenticator app." };
   const { error } = await sb.auth.mfa.challengeAndVerify({ factorId: String(factorId || ""), code: c });
-  if (error) return { error: "That code didn't match. Check the app shows Comquat, and type the newest code." };
+  if (error) return { error: "That code didn't match. Check the app shows The Com’mon People, and type the newest code." };
   return { ok: true };
 }
 

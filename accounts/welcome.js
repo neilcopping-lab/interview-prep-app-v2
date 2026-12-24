@@ -1,4 +1,4 @@
-// The welcome email, sent once when someone first confirms their Comquat
+// The welcome email, sent once when someone first confirms their The Com’mon People
 // account (Nov 2026). Wording signed off by Neil on 21 November 2026.
 // It explains the three AI settings, the human gate and why they matter.
 // Replies go to customer.service@, so ideas reach a real inbox.
@@ -24,11 +24,11 @@ function firstName(full) {
 
 function build(name) {
   const hi = firstName(name) ? `Hi ${esc(firstName(name))},` : "Hi there,";
-  const subject = "Welcome to Comquat. You're in charge of the AI.";
+  const subject = "Welcome to The Com’mon People. You're in charge of the AI.";
 
   const html = shell("WELCOME", [
     P(hi),
-    P("Welcome to Comquat. Your free account gives you three tools to help you land your next job."),
+    P("Welcome to The Com’mon People. Your free account gives you three tools to help you land your next job."),
     P("<strong>CV Rewrite</strong> tailors your CV to the job you want, in your own words."),
     P("<strong>Interview Prep</strong> builds you a personal prep report from your CV and the job description. Answer a few questions, typed or just spoken out loud, and you'll get:"),
     UL([
@@ -43,7 +43,7 @@ function build(name) {
     P("<strong>CV Builder</strong> talks it through with you and builds your CV, whether it's your first one, an update, or you're heading back to work."),
 
     H("How we use AI"),
-    P("Comquat uses AI, but only as much as you want. You start on <strong>Essentials only</strong>, which means AI does the main job of each tool and nothing more."),
+    P("We use AI, but only as much as you want. You start on <strong>Essentials only</strong>, which means AI does the main job of each tool and nothing more."),
     P("You can change this any time in My account:"),
     UL([
       "<strong>Full help</strong> adds extras, like suggested job roles and help with your intro video script",
@@ -53,7 +53,7 @@ function build(name) {
     `<p style="margin:0 0 16px">${BTN(LINKS.account, "Choose your AI setting")}</p>`,
 
     H("Nothing goes anywhere without you"),
-    P("AI can make mistakes. So everything it writes is labelled, and nothing leaves Comquat until you've checked it. Before you download a CV, you tick a box to confirm it's true and nothing has been made up. A human is always in charge, and that human is you."),
+    P("AI can make mistakes. So everything it writes is labelled, and nothing leaves here until you've checked it. Before you download a CV, you tick a box to confirm it's true and nothing has been made up. A human is always in charge, and that human is you."),
 
     H("What AI never does"),
     UL([
@@ -65,19 +65,19 @@ function build(name) {
     H("Why this matters to us"),
     P("I spent nine years in recruitment, and the best bit was always the people. Getting to know them, and sticking with them when the job search got hard. And finding them the job that was right for them. Not just any job. The right one."),
     P("I'm also a dad. One of my children has a disability and another has autism. So I know how much it matters that people are seen for who they are, not pushed through a process that was never built with them in mind."),
-    P("That's why Comquat is built on values. Skills get you through the door, but the right fit comes from what you care about and how you like to work. AI can help with the typing. It can't know you. That part is yours, and our job is to make sure you're always the one in charge."),
+    P("That's why The Com’mon People is built on values. Skills get you through the door, but the right fit comes from what you care about and how you like to work. AI can help with the typing. It can't know you. That part is yours, and our job is to make sure you're always the one in charge."),
 
     H("Got an idea?"),
-    P("If there's something you'd like Comquat to do, we'd love to hear it. Just reply to this email and tell us. Comquat is built for you, so your ideas help shape what comes next."),
+    P("If there's something you'd like us to do, we'd love to hear it. Just reply to this email and tell us. The Com’mon People is built for you, so your ideas help shape what comes next."),
 
-    P("Neil<br>Founder, Comquat"),
+    P("Neil<br>Founder, The Com’mon People"),
     `<p style="font-size:14px;line-height:1.5;margin:0">${A(LINKS.promise, "Our AI promise")} &middot; ${A(LINKS.privacy, "Privacy notice")} &middot; ${A(LINKS.safeguarding, "Safeguarding")}</p>`,
   ].join("\n"));
 
   const text = [
     firstName(name) ? `Hi ${firstName(name)},` : "Hi there,",
     "",
-    "Welcome to Comquat. Your free account gives you three tools to help you land your next job.",
+    "Welcome to The Com’mon People. Your free account gives you three tools to help you land your next job.",
     "",
     "CV Rewrite tailors your CV to the job you want, in your own words.",
     "",
@@ -93,7 +93,7 @@ function build(name) {
     "CV Builder talks it through with you and builds your CV, whether it's your first one, an update, or you're heading back to work.",
     "",
     "HOW WE USE AI",
-    "Comquat uses AI, but only as much as you want. You start on Essentials only, which means AI does the main job of each tool and nothing more.",
+    "We use AI, but only as much as you want. You start on Essentials only, which means AI does the main job of each tool and nothing more.",
     "You can change this any time in My account:",
     "- Full help adds extras, like suggested job roles and help with your intro video script",
     "- Essentials only means AI does the core job, nothing extra",
@@ -101,7 +101,7 @@ function build(name) {
     `Choose your AI setting: ${LINKS.account}`,
     "",
     "NOTHING GOES ANYWHERE WITHOUT YOU",
-    "AI can make mistakes. So everything it writes is labelled, and nothing leaves Comquat until you've checked it. Before you download a CV, you tick a box to confirm it's true and nothing has been made up. A human is always in charge, and that human is you.",
+    "AI can make mistakes. So everything it writes is labelled, and nothing leaves here until you've checked it. Before you download a CV, you tick a box to confirm it's true and nothing has been made up. A human is always in charge, and that human is you.",
     "",
     "WHAT AI NEVER DOES",
     "- It never sees your name, contact details or photos. We strip them out first.",
@@ -111,13 +111,13 @@ function build(name) {
     "WHY THIS MATTERS TO US",
     "I spent nine years in recruitment, and the best bit was always the people. Getting to know them, and sticking with them when the job search got hard. And finding them the job that was right for them. Not just any job. The right one.",
     "I'm also a dad. One of my children has a disability and another has autism. So I know how much it matters that people are seen for who they are, not pushed through a process that was never built with them in mind.",
-    "That's why Comquat is built on values. Skills get you through the door, but the right fit comes from what you care about and how you like to work. AI can help with the typing. It can't know you. That part is yours, and our job is to make sure you're always the one in charge.",
+    "That's why The Com’mon People is built on values. Skills get you through the door, but the right fit comes from what you care about and how you like to work. AI can help with the typing. It can't know you. That part is yours, and our job is to make sure you're always the one in charge.",
     "",
     "GOT AN IDEA?",
-    "If there's something you'd like Comquat to do, we'd love to hear it. Just reply to this email and tell us. Comquat is built for you, so your ideas help shape what comes next.",
+    "If there's something you'd like us to do, we'd love to hear it. Just reply to this email and tell us. The Com’mon People is built for you, so your ideas help shape what comes next.",
     "",
     "Neil",
-    "Founder, Comquat",
+    "Founder, The Com’mon People",
     "",
     `Our AI promise: ${LINKS.promise}`,
     `Privacy notice: ${LINKS.privacy}`,

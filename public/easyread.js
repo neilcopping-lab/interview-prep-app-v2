@@ -1,4 +1,4 @@
-// Easy read mode for every Comquat tool: bigger, plainer text and a button that
+// Easy read mode for every free tool: bigger, plainer text and a button that
 // reads the page (or whatever you've selected) out loud. One switch, remembered
 // on this device. Nothing is sent anywhere: reading aloud uses the browser.
 (function () {

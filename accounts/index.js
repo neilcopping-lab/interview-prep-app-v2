@@ -1,11 +1,11 @@
-// Comquat accounts: one login for CV Rewrite, Interview Prep and the master CV
+// Com’mon People accounts: one login for CV Rewrite, Interview Prep and the master CV
 // builder. Drop this folder into an Express app and call mountAccounts(app).
 //
 // How it works
 //   * Supabase (London region) holds the accounts and their data.
 //   * All sign-in happens on our server. The browser never talks to Supabase
 //     and never holds a Supabase key. The session lives in httpOnly cookies set
-//     on .the-common-people.com, so one sign-in covers every Comquat app.
+//     on .the-common-people.com, so one sign-in covers every app.
 //   * Every database read and write runs as the signed-in person, so Supabase's
 //     row level security means they can only ever reach their own rows.
 //   * The secret key is used for one thing only: deleting an account (and the
@@ -291,7 +291,7 @@ function mountAccounts(app, opts = {}) {
 
   // ---- the welcome card (account/welcome.js; Neil, 11 Dec 2026) --------------
   // A greeting and one of 100 lines each time someone signs in or reopens a
-  // Comquat app. Their place in the run of 100 is kept in the account's own
+  // app. Their place in the run of 100 is kept in the account's own
   // settings, so it carries across CV Rewrite, Interview Prep and every device.
   api.get("/welcome", needUser, (req, res) => {
     res.set("Cache-Control", "no-store");
@@ -359,7 +359,7 @@ function mountAccounts(app, opts = {}) {
       options: { shouldCreateUser: false, emailRedirectTo: confirmUrl(req, req.body.next) },
     });
     // Never say whether the address has an account.
-    res.json({ ok: true, message: "If that email has a Comquat account, a sign-in link is on its way. It works once and expires after an hour. Can't see it? Check your spam or junk folder. If it's there, mark it as \"not spam\" first, because some email providers switch off links in spam." });
+    res.json({ ok: true, message: "If that email has a Com’mon People account, a sign-in link is on its way. It works once and expires after an hour. Can't see it? Check your spam or junk folder. If it's there, mark it as \"not spam\" first, because some email providers switch off links in spam." });
   });
 
   // ---- forgotten password ---------------------------------------------------
@@ -367,7 +367,7 @@ function mountAccounts(app, opts = {}) {
     const email = String(req.body.email || "").trim().toLowerCase();
     if (!isEmail(email)) return res.status(400).json({ error: "Please enter a valid email address." });
     await req.sb.auth.resetPasswordForEmail(email, { redirectTo: confirmUrl(req, `${pagesPath}/reset.html`) });
-    res.json({ ok: true, message: "If that email has a Comquat account, we've sent a link to set a new password. Can't see it? Check your spam or junk folder. If it's there, mark it as \"not spam\" first, because some email providers switch off links in spam." });
+    res.json({ ok: true, message: "If that email has a Com’mon People account, we've sent a link to set a new password. Can't see it? Check your spam or junk folder. If it's there, mark it as \"not spam\" first, because some email providers switch off links in spam." });
   });
 
   // ---- set a new password (signed in, including via the reset link) --------
@@ -425,8 +425,8 @@ function mountAccounts(app, opts = {}) {
     const out = {
       exported_at: new Date().toISOString(),
       about: docs.length
-        ? "Everything your Comquat account holds about you. Your saved documents are in the documents folder next to this file."
-        : "Everything your Comquat account holds about you.",
+        ? "Everything your Com’mon People account holds about you. Your saved documents are in the documents folder next to this file."
+        : "Everything your Com’mon People account holds about you.",
       account: { email: req.user.email },
       profile, subscriptions: subs, consent_history: consent || [],
       master_cv: master ? { last_saved: master.updated_at, cv: master.data } : null,
@@ -560,7 +560,7 @@ function mountAccounts(app, opts = {}) {
       req.sb = sb;
       const wanted = Object.fromEntries(TOPICS.map((t) => [t, Boolean(pending[t])]));
       try {
-        await sb.from("consent_log").insert({ user_id: data.user.id, topic: "terms", granted: true, source: "signup", wording: "Read how Comquat looks after my data (privacy notice)." });
+        await sb.from("consent_log").insert({ user_id: data.user.id, topic: "terms", granted: true, source: "signup", wording: "Read how The Com’mon People looks after my data (privacy notice)." });
         if (TOPICS.some((t) => wanted[t])) await saveSubscriptions(req, wanted, "signup");
         await sb.auth.updateUser({ data: { pending_subscriptions: null } });
       } catch (e) {

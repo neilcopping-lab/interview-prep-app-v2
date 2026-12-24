@@ -1,5 +1,5 @@
-/* Comquat brush strokes for the job seeker apps and the Opportunity Engine.
-   Same shapes and colours as Comquat for Recruiters. Decorative only: it sits
+/* The Com’mon People brush strokes for the job seeker apps and the Opportunity Engine.
+   Same shapes and colours as Commercial for Recruiters. Decorative only: it sits
    behind the content so text keeps its contrast, and it doesn't print. */
 :root{
   --brush-orange:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M6 30C80 10 170 36 260 20S430 6 594 22L590 42C470 54 360 38 250 50S70 56 10 48Z' fill='%23FF8A1F'/%3E%3Cpath d='M30 20C140 10 260 18 380 12' stroke='%23FFC27F' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M120 50C240 44 380 48 520 42' stroke='%23E2650B' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M560 24C575 26 588 30 598 36' stroke='%23FF8A1F' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");

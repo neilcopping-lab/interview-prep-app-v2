@@ -1,8 +1,8 @@
 /*
- * Comquat welcome card
+ * The Com’mon People welcome card
  * ---------------------
  * Shows a greeting and one of 100 items (76 sourced quotes, 24 song picks) each time someone signs in
- * or reopens a Comquat app. Lines play in a shuffled order and none repeats
+ * or reopens a app. Lines play in a shuffled order and none repeats
  * until all 100 have been seen. Then a fresh shuffle starts (and the first
  * line of the new round is never the last line of the old one).
  *
@@ -17,7 +17,7 @@
  *
  * Storage: by default the "bag" (the shuffled order and how far through it the
  * person is) lives in localStorage, keyed to the user. To share one run of 100
- * across every Comquat app and device, pass an account-level store, e.g. Supabase:
+ * across every app and device, pass an account-level store, e.g. Supabase:
  *
  *   storage: {
  *     get: async (k) => (await sb.from('profiles').select('welcome_bag').eq('id', uid).single()).data?.welcome_bag,

@@ -1,4 +1,4 @@
-// Comquat account pages. Talks only to our own server (/api/account/...).
+// Com’mon People account pages. Talks only to our own server (/api/account/...).
 (function () {
   "use strict";
   var page = document.body.getAttribute("data-page");
@@ -58,7 +58,7 @@
       Object.keys(panels).forEach(function (k) { panels[k].classList.toggle("hidden", k !== which); });
       tabs.signin.setAttribute("aria-selected", String(which !== "signup"));
       tabs.signup.setAttribute("aria-selected", String(which === "signup"));
-      document.getElementById("title").textContent = which === "signup" ? "Create your Comquat account" : "Your Comquat account";
+      document.getElementById("title").textContent = which === "signup" ? "Create your Com’mon People account" : "Your Com’mon People account";
       say("");
     };
     tabs.signin.addEventListener("click", function () { show("signin"); });

@@ -1,4 +1,4 @@
-/* Comquat "fresh" look: the bright style first made for the CV builder, shared by
+/* The Com’mon People "fresh" look: the bright style first made for the CV builder, shared by
    CV Rewrite, Interview Prep and the account pages. Served at /account/fresh.css
    by both apps. Load it LAST: every rule is scoped to body.fx so it wins over the
    older page themes. */
@@ -158,7 +158,7 @@ body.fx-legal main.legal{max-width:860px}
 body.fx-legal .legal h2{font-size:21px!important;margin-top:26px}
 @media (max-width:640px){body.fx-legal main .legal,body.fx-legal main.legal{padding:18px 16px!important}}
 
-/* Interview Prep header in the same 1080px container as the other Comquat pages */
+/* Interview Prep header in the same 1080px container as the other The Com’mon People pages */
 body.fx-prep .site-header{padding-left:max(24px,calc((100% - 1032px) / 2))!important;padding-right:max(24px,calc((100% - 1032px) / 2))!important}
 @media (max-width:1599px){body.fx-prep .cq-links a.cq-book{right:max(20px,calc((100% - 1032px) / 2))!important}}
 @media (max-width:700px){body.fx .fx-hero-in{padding:24px 18px 22px}}
@@ -170,7 +170,7 @@ body.fx.fx-account main a:not(.btn):not(.tool){color:#5B21B6}
 body.fx.fx-account .notice,body.fx.fx-account .fx-tip{border-left-color:#7C3AED!important}
 body.fx.fx-account input:focus,body.fx.fx-account textarea:focus,body.fx.fx-account select:focus{border-color:#7C3AED!important;box-shadow:0 0 0 4px rgba(124,58,237,.18)!important}
 
-/* Nov 2026: the menu now carries "Comquat for Job Seekers" and "Comquat for Recruiters",
+/* Nov 2026: the menu now carries "The Com’mon People" and "Commercial for Recruiters",
    so it's a touch tighter on laptops to keep My account on the same line. */
 @media (min-width:1024px){html body .nav .links,html body header.cq-head nav{gap:8px 11px!important;font-size:13px!important;letter-spacing:.01em!important}}
 @media (min-width:1024px) and (max-width:1119px){html body .nav .links,html body header.cq-head nav{gap:8px 9px!important;font-size:12.5px!important;letter-spacing:0!important}}

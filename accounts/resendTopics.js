@@ -1,4 +1,4 @@
-// Keeps Resend in step with the subscription boxes ticked in a Comquat account.
+// Keeps Resend in step with the subscription boxes ticked in a Com’mon People account.
 // Supabase is the source of truth. Resend only gets told who wants which emails.
 // If Resend is not set up, or a call fails, the account still saves: this is
 // best effort and never blocks the person.
@@ -49,7 +49,7 @@ async function sync(email, firstName, subs) {
   return { ok: true, topics: topics.length };
 }
 
-// When someone deletes their Comquat account we take them off the four Comquat
+// When someone deletes their Com’mon People account we take them off the four The Com’mon People
 // topics only. We don't delete their Resend contact, because they may have
 // signed up to other lists (such as The Loudspeaker on the website) separately,
 // and that was a separate choice. Every email still carries an unsubscribe link.

@@ -1,7 +1,7 @@
-/* Comquat: phone menu.
+/* The Com’mon People: phone menu.
    On phones (820px and narrower) the top menu folds into a burger button and
    opens as a full-width list, instead of running off the side of the screen.
-   Desktop is left exactly as it is. Works with all three Comquat headers:
+   Desktop is left exactly as it is. Works with all three of our headers:
      header.site > nav.nav > .links          (CV Rewrite, CV Builder)
      header.cq-head > nav  (+ .cq-book)      (My account, Master CV)
      header.site-header > nav.cq-links       (Interview Prep)

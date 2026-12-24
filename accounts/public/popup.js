@@ -1,4 +1,4 @@
-// The "free Comquat account" pop-up on CV Rewrite and Interview Prep.
+// The "free Com’mon People account" pop-up on CV Rewrite and Interview Prep.
 // Shows once per visit to people who aren't signed in, only when accounts are
 // switched on. "Maybe later", the cross, Escape or a click outside closes it
 // for the rest of the visit. Talks only to this site's own server.
@@ -43,7 +43,7 @@
   var HTML =
     '<div class="cqpop" role="dialog" aria-modal="true" aria-labelledby="cqpop-title" aria-describedby="cqpop-lede">' +
     '<button type="button" class="cqpop-x" data-close aria-label="Close">&times;</button>' +
-    '<img class="cqpop-logo" src="/account/img/comquat-logo.svg" alt="Comquat" width="150" height="34">' +
+    '<img class="cqpop-logo" src="/account/img/tcp-logo.svg" alt="The Com’mon People" width="112" height="42">' +
     '<span class="cqpop-kick">Free account</span>' +
     '<h2 id="cqpop-title">One sign-in. Three job seeker tools.</h2>' +
     '<p class="cqpop-lede" id="cqpop-lede">Sign up free and everything you make stays in one place, ready when the next job comes up.</p>' +

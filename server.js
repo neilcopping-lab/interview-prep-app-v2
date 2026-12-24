@@ -101,7 +101,7 @@ const upload = multer({
 });
 
 // People who arrive at the old Render address are sent to
-// prep.the-common-people.com, where their Comquat sign-in works (the sign-in
+// prep.the-common-people.com, where their The Com’mon People sign-in works (the sign-in
 // cookie belongs to the-common-people.com). Page visits only; API calls and
 // Render's own health checks are left alone.
 app.use((req, res, next) => {
@@ -136,7 +136,7 @@ app.get(["/", "/index.html"], (req, res, next) => {
 });
 app.use(express.static(path.join(__dirname, "public")));
 
-// Comquat accounts: one login for CV Rewrite + Interview Prep. Lives in
+// Com’mon People accounts: one login for CV Rewrite + Interview Prep. Lives in
 // ./accounts and stays switched off until the Supabase settings are added.
 const { mountAccounts } = require("./accounts");
 const aiLevel = require("./lib/aiLevel");
@@ -219,7 +219,7 @@ app.post("/api/questions", costlyActionLimiter, async (req, res) => {
 // network), it degrades the same way rather than erroring out, the
 // candidate can always just type instead.
 // -------------------------------------------------------------------------
-// ─── Ask Comquat (Neil, 20 Dec 2026) ────────────────────────────────────────
+// ─── Ask the assistant (Neil, 20 Dec 2026) ────────────────────────────────────────
 // Help using the tools, on every job seeker page. Full help and Essentials
 // only; with Off the page shows the written guide and this is never called.
 const askComquat = require("./lib/askComquat");
@@ -232,8 +232,8 @@ app.get("/api/ask-comquat/guide", (req, res) => {
 });
 app.post("/api/ask-comquat", askLimiter, async (req, res) => {
   if (!req.is("application/json")) return res.status(415).json({ error: "Please send JSON." });
-  if (!aiLevel.gate(req, res, "core", "Ask Comquat")) return;
-  if (!aiClients.hasAnthropic()) return res.status(503).json({ error: "Ask Comquat is resting just now. The written answers below should help." });
+  if (!aiLevel.gate(req, res, "core", "Ask the assistant")) return;
+  if (!aiClients.hasAnthropic()) return res.status(503).json({ error: "The assistant is resting just now. The written answers below should help." });
   try {
     const reply = await askComquat.answer({ question: req.body.question, history: req.body.history, page: req.body.page });
     res.json({ ok: true, reply });
@@ -465,7 +465,7 @@ app.post("/api/report/docx", costlyActionLimiter, async (req, res) => {
     const filename = `Interview_Prep_${(report.companyName || "report").replace(/[^a-z0-9]/gi, "_")}_${uuid().slice(0, 8)}.docx`;
     res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
     res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
-    // Comquat accounts: keep a copy in "My documents" for signed-in people.
+    // Com’mon People accounts: keep a copy in "My documents" for signed-in people.
     // A failed save never stops the download.
     if (req.user && typeof req.saveDocument === "function") {
       const company = String(report.companyName || "").trim();

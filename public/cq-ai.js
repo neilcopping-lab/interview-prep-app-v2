@@ -18,7 +18,7 @@
   var d = document, me = d.currentScript;
   var TOOL = (me && me.getAttribute("data-tool")) || "";
   var PAGE = TOOL || (me && me.getAttribute("data-page")) || d.title.split("|")[0].trim();
-  var PROMISE = "https://comquat-talent.com/ai-promise.html";
+  var PROMISE = "https://the-common-people.com/tools/ai-promise";
   var HELP = "customer.service@the-common-people.com";
   var NAMES = { full: "Full help", essentials: "Essentials only", off: "Off" };
   var LEVELS = [

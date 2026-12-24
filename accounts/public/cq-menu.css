@@ -26,7 +26,7 @@
 .cqh-panel hr{border:0;border-top:1px solid #EFE6DA;margin:6px 4px}
 .cqh-burger{display:none;margin-left:auto;background:none;border:1px solid #EFE6DA;border-radius:12px;width:46px;height:42px;cursor:pointer;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
 .cqh-burger span{display:block;width:20px;height:2px;background:#17191C;border-radius:2px}
-@media (max-width:940px){
+@media (max-width:1080px){
   .cqh-burger{display:inline-flex}
   .cqh-menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #EFE6DA;box-shadow:0 18px 30px -20px rgba(23,25,28,.4);flex-direction:column;align-items:stretch;padding:8px 14px 16px;gap:2px}
   .cqh.open .cqh-menu{display:flex}
@@ -38,5 +38,12 @@
 @media (max-width:420px){.cqh-in{padding:10px 14px;gap:10px}.cqh-brand img{height:44px}}
 @media print{.cqh-burger,.cqh-menu{display:none!important}}
 .cqh-soon{display:inline-block;font:800 10px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#DDE9D5;color:#14341F;padding:4px 6px;border-radius:999px;margin-left:2px}
-.cqh-panel{z-index:40}.cqh-dd:nth-of-type(3) .cqh-panel{left:auto;right:0}@media(max-width:940px){.cqh-panel{right:auto}}
+.cqh-panel{z-index:40}.cqh-dd:nth-of-type(3) .cqh-panel{left:auto;right:0}@media(max-width:1080px){.cqh-panel{right:auto}}
 .cqh :focus-visible{outline:3px solid #1F6B45;outline-offset:2px}
+
+/* Get the apps: beside the main button on every page, and out of the way once you're in an app. */
+.cqh-menu > a.cqh-app{border:2px solid #17191C;padding:9px 15px;margin-left:6px;font-weight:700}
+.cqh-menu > a.cqh-app:hover{background:#17191C;color:#fff}
+html.cp-in-app .cqh-app,html.cq-inapp .cqh-app{display:none!important}@media(display-mode:standalone){.cqh-app{display:none!important}}
+@media(max-width:1080px){.cqh-menu > a.cqh-app{justify-content:center;margin:10px 0 0;padding:13px 18px}}
+@media(max-width:420px){.cqh-in{padding-left:14px;padding-right:14px}}

@@ -512,7 +512,11 @@ app.post("/api/consent", (req, res) => {
 // redirects the whole page there. Falls back to a clear "not configured"
 // message if STRIPE_SECRET_KEY isn't set yet, rather than erroring out.
 // -------------------------------------------------------------------------
+// Paid coaching came off the site on 24 December 2026 (Neil), until Stripe is in
+// his own name. PAYMENTS_OPEN=1 on the server switches it back on.
+const paymentsOpen = () => process.env.PAYMENTS_OPEN === "1";
 app.post("/api/checkout", costlyActionLimiter, async (req, res) => {
+  if (!paymentsOpen()) return res.status(503).json({ url: null, message: "We're not taking payments at the moment. You haven't been charged." });
   if (!hasStripe()) {
     return res.json({
       url: null,
@@ -550,6 +554,7 @@ app.get("/api/booking/slots", (req, res) => {
 });
 
 app.post("/api/booking/book", async (req, res) => {
+  if (!paymentsOpen()) return res.status(503).json({ error: "Coaching calls aren't open for booking at the moment." });
   const { slot, name, email, companyName, stripeSessionId } = req.body || {};
   if (!slot || !name || !email) {
     return res.status(400).json({ error: "Slot, name and email are required." });

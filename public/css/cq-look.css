@@ -4,7 +4,7 @@
    Load it last. Each page says which colour it is on <body>: lk-pink, lk-orange,
    lk-purple, lk-red, lk-lime or lk-green. Text on every colour is at least 4.5 to 1. */
 html body.lk{--top:#FF5C93;--on:#2A0A18;--head:#2A0A18;--ink:#2A0A18;--tint:#FFF0F5;--line:#F3C6D7;--deep:#A80F4C;--soft:#6B4A58;--pale:#FFE1EB;--edge:#B58A9B;--go:#2A0A18;--goon:#fff;--w:1160px;--pad:clamp(18px,4vw,51px)}
-html body.lk-orange{--top:#FF8A1F;--on:#2A1400;--head:#2A1400;--ink:#2A1400;--tint:#FFF5EA;--line:#F3D3B0;--deep:#964000;--soft:#654A33;--pale:#FFE8CF;--edge:#B08A66;--go:#2A1400;--goon:#fff}
+html body.lk-orange{--top:#FF6A00;--on:#2A1400;--head:#2A1400;--ink:#2A1400;--tint:#FFF5EA;--line:#F3D3B0;--deep:#964000;--soft:#654A33;--pale:#FFE8CF;--edge:#B08A66;--go:#2A1400;--goon:#fff}
 html body.lk-purple{--top:linear-gradient(90deg,#7C3AED,#B833B2);--on:#fff;--head:#fff;--ink:#22093F;--tint:#F8F3FF;--line:#DCCBFA;--deep:#6D28D9;--soft:#574A6B;--pale:#EDE3FF;--edge:#9A84BD;--go:#fff;--goon:#22093F}
 html body.lk-purple.pitch,html body.lk-red{--top:linear-gradient(90deg,#CF2138,#3A0A12);--on:#fff;--head:#fff;--ink:#2B0509;--tint:#FFF3F4;--line:#F2C6CB;--deep:#AD152A;--soft:#66484C;--pale:#FFE0E4;--edge:#B58388;--go:#fff;--goon:#2B0509}
 html body.lk-lime{--top:#17191C;--on:#fff;--head:#E6FF1A;--ink:#17191C;--tint:#FBFCF1;--line:#DFE4BC;--deep:#17191C;--soft:#54584A;--pale:#F2FBB4;--edge:#8D9272;--go:#E6FF1A;--goon:#17191C}
@@ -81,11 +81,11 @@ html body.lk.lk.lk .mcv-main{padding-top:24px!important}html body.lk.lk.lk .mcv-
 html body.lk.lk.lk main :is(.ch-card strong,.v-head strong,.guide-card strong,.pv-head strong,.v-clock,.qcard h4,.item-head strong){font-family:"Bricolage Grotesque","DM Sans",sans-serif!important}
 /* My account: each tool in its own flat colour, the way it looks when you open it */
 html body.lk.lk.lk .tool-grid .tool{box-shadow:none!important;border:0!important;border-radius:18px!important;padding:20px 18px!important}html body.lk.lk.lk .tool-grid .tool strong{font-size:23px!important}html body.lk.lk.lk .tool-grid .tool span{opacity:1!important;font-size:16px!important}
-html body.lk.lk.lk .tool-grid .tool:nth-child(1){background:#FF8A1F!important}html body.lk.lk.lk .tool-grid .tool:nth-child(1) :is(strong,span){color:#2A1400!important}html body.lk.lk.lk .tool-grid .tool:nth-child(1) em{background:#2A1400!important;color:#fff!important}
+html body.lk.lk.lk .tool-grid .tool:nth-child(1){background:#FF6A00!important}html body.lk.lk.lk .tool-grid .tool:nth-child(1) :is(strong,span){color:#2A1400!important}html body.lk.lk.lk .tool-grid .tool:nth-child(1) em{background:#2A1400!important;color:#fff!important}
 html body.lk.lk.lk .tool-grid .tool:nth-child(2){background:#1F6B45!important}html body.lk.lk.lk .tool-grid .tool:nth-child(3){background:linear-gradient(100deg,#7C3AED,#B833B2)!important}html body.lk.lk.lk .tool-grid .tool:nth-child(4){background:linear-gradient(100deg,#CF2138,#3A0A12)!important}html body.lk.lk.lk .tool-grid .tool:nth-child(5){background:#17191C!important}
 
 /* Each tool card in its own app's colour, by name, not by place in the list (19 Dec 2026) */
-html body.lk.lk.lk .tool-grid .tool.tool-cv{background:#FF8A1F!important;border:0!important}html body.lk.lk.lk .tool-grid .tool.tool-cv :is(strong,span){color:#2A1400!important}html body.lk.lk.lk .tool-grid .tool.tool-cv em{background:#2A1400!important;color:#fff!important}
+html body.lk.lk.lk .tool-grid .tool.tool-cv{background:#FF6A00!important;border:0!important}html body.lk.lk.lk .tool-grid .tool.tool-cv :is(strong,span){color:#2A1400!important}html body.lk.lk.lk .tool-grid .tool.tool-cv em{background:#2A1400!important;color:#fff!important}
 html body.lk.lk.lk .tool-grid .tool.tool-prep{background:#1F6B45!important;border:0!important}html body.lk.lk.lk .tool-grid .tool.tool-prep :is(strong,span){color:#fff!important}html body.lk.lk.lk .tool-grid .tool.tool-prep em{background:#fff!important;color:#0B2417!important}
 html body.lk.lk.lk .tool-grid .tool.tool-builder{background:linear-gradient(100deg,#7C3AED,#B833B2)!important;border:0!important}html body.lk.lk.lk .tool-grid .tool.tool-builder :is(strong,span){color:#fff!important}html body.lk.lk.lk .tool-grid .tool.tool-builder em{background:#fff!important;color:#22093F!important}
 html body.lk.lk.lk .tool-grid .tool.tool-reg{background:#FF5C93!important;border:0!important}html body.lk.lk.lk .tool-grid .tool.tool-reg :is(strong,span){color:#2A0A18!important}html body.lk.lk.lk .tool-grid .tool.tool-reg em{background:#2A0A18!important;color:#fff!important}
@@ -171,7 +171,7 @@ html body.lk.lk.lk{min-height:100vh}html body.lk.lk.lk .cqf{position:sticky;top:
 /* ---- One brand (24 Dec 2026): the same look as the Commercial pages. White ground, a centred headline
    with a glow in the tool's colour, one gradient word, white cards with a fine line, round buttons. ---- */
 html body.lk.lk.lk{--g:linear-gradient(120deg,#FF8FB4 0%,#FF5C93 45%,#F2719B 100%);--gt:linear-gradient(100deg,#A80F4C 0%,#E0316F 100%);--glow:rgba(255,92,147,.26);--gon:#2A0A18;--sh:rgba(200,40,100,.6);--top:#fff;--on:#3D4046;--head:#17191C;--ink:#17191C;--soft:#5B5F66;--go:#17191C;--goon:#fff;background:#fff!important}
-html body.lk.lk.lk.lk-orange{--g:linear-gradient(120deg,#FFB547 0%,#FF8A1F 45%,#F25C54 100%);--gt:linear-gradient(100deg,#D9560B 0%,#EB5148 100%);--glow:rgba(255,165,74,.30);--gon:#17191C;--sh:rgba(226,101,11,.7)}
+html body.lk.lk.lk.lk-orange{--g:linear-gradient(120deg,#FFB547 0%,#FF6A00 45%,#F25C54 100%);--gt:linear-gradient(100deg,#D9560B 0%,#EB5148 100%);--glow:rgba(255,165,74,.30);--gon:#17191C;--sh:rgba(226,101,11,.7)}
 html body.lk.lk.lk.lk-purple{--g:linear-gradient(120deg,#7C3AED 0%,#9333D8 45%,#B833B2 100%);--gt:linear-gradient(100deg,#6D28D9 0%,#B833B2 100%);--glow:rgba(147,51,234,.24);--gon:#fff;--sh:rgba(124,58,237,.7)}
 html body.lk.lk.lk.pitch,html body.lk.lk.lk.lk-red{--g:linear-gradient(120deg,#CF2138 0%,#A5152A 55%,#CF2138 100%);--gt:linear-gradient(100deg,#A5152A 0%,#DE3348 100%);--glow:rgba(207,33,56,.22);--gon:#fff;--sh:rgba(207,33,56,.6)}
 html body.lk.lk.lk.lk-lime{--g:linear-gradient(120deg,#17191C,#2B2E33);--gt:linear-gradient(100deg,#17191C,#17191C);--glow:rgba(230,255,26,.42);--gon:#E6FF1A;--sh:rgba(23,25,28,.6)}

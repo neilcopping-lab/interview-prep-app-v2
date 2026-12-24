@@ -19,7 +19,7 @@
     ".cqm-open .cqm-burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}",
     ".cqm-open .cqm-burger span:nth-child(2){opacity:0}",
     ".cqm-open .cqm-burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}",
-    ".cqm-burger:focus-visible{outline:3px solid #FF8A1F;outline-offset:2px}",
+    ".cqm-burger:focus-visible{outline:3px solid #FF6A00;outline-offset:2px}",
     /* the menu: hidden until opened, then a list */
     ".cqm .cqm-menu{display:none!important}",
     ".cqm.cqm-open .cqm-menu{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;",

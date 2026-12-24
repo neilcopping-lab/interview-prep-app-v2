@@ -4,7 +4,7 @@
 .cqh-in{max-width:1200px;margin:0 auto;padding:12px max(4vw,18px);display:flex;align-items:center;gap:18px}
 .cqh-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none!important;line-height:1;flex:none}
 .cqh-brand img{height:48px;width:auto;display:block}
-.cqh-pill{display:inline-block;background:#FF8A1F;color:#17191C;font:800 11.5px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:999px;white-space:nowrap}
+.cqh-pill{display:inline-block;background:#FF6A00;color:#17191C;font:800 11.5px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:999px;white-space:nowrap}
 .cqh[data-side="seekers"] .cqh-pill{background:#17191C;color:#fff}
 .cqh-menu{margin-left:auto;display:flex;align-items:center;gap:4px}
 .cqh-menu > a,.cqh-dd > button{font:600 15px/1 "DM Sans",system-ui,sans-serif;color:#17191C;text-decoration:none;background:none;border:0;padding:11px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}

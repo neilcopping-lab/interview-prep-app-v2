@@ -1,12 +1,12 @@
 /* Com’mon People account pages. Tokens from our brand design system:
-   leaf #1F6B45, leaf-light #3E9A5F, kumquat #FF8A1F, kumquat-text #B44E00,
+   leaf #1F6B45, leaf-light #3E9A5F, kumquat #FF6A00, kumquat-text #B44E00,
    ink #17191C, peel #FFF3E2, pith #E9DCC8, muted #5B5F66. */
-:root{--leaf:#1F6B45;--leaf2:#3E9A5F;--kq:#FF8A1F;--kqt:#B44E00;--ink:#17191C;--peel:#FFF3E2;--pith:#E9DCC8;--muted:#5B5F66;--err:#A8321E}
+:root{--leaf:#1F6B45;--leaf2:#3E9A5F;--kq:#FF6A00;--kqt:#B44E00;--ink:#17191C;--peel:#FFF3E2;--pith:#E9DCC8;--muted:#5B5F66;--err:#A8321E}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--peel);color:var(--ink);font-family:'DM Sans',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55}
 a{color:var(--leaf)}
 .cq-head{display:grid;grid-template-columns:minmax(0,1fr);row-gap:14px;padding:18px max(24px,calc((100% - 1032px) / 2)) 14px;border-bottom:1px solid var(--pith);background:#fff;position:relative}
-.cq-head .cq-book{position:absolute;top:18px;right:max(24px,calc((100% - 1032px) / 2));background:#FF8A1F;color:#17191C;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:8px 16px;border-radius:999px;line-height:1.2;white-space:nowrap}
+.cq-head .cq-book{position:absolute;top:18px;right:max(24px,calc((100% - 1032px) / 2));background:#FF6A00;color:#17191C;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:8px 16px;border-radius:999px;line-height:1.2;white-space:nowrap}
 .cq-head .cq-book:hover{background:#E2650B}
 @media (max-width:480px){.cq-head .cq-book{font-size:11.5px;padding:7px 11px;top:20px;right:16px}}
 .cq-head .cq-brand{justify-self:start}

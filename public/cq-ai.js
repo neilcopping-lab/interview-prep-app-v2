@@ -21,6 +21,8 @@
   var PROMISE = "https://the-common-people.com/tools/ai-promise";
   var HELP = "customer.service@the-common-people.com";
   var NAMES = { full: "Full help", essentials: "Essentials only", off: "Off" };
+  // The two circles. The paid apps show the same mark (comquat-recruiter: public/js/crm.js).
+  var MARK = '<span class="cqai-mark"><svg viewBox="0 0 132 92" aria-hidden="true" focusable="false"><circle cx="46" cy="46" r="46" fill="#7C3AED"/><circle cx="86" cy="46" r="46" fill="#FF6A00"/><path d="M66 4.6a46 46 0 0 1 0 82.8a46 46 0 0 1 0-82.8z" fill="#17191C"/></svg></span>';
   var LEVELS = [
     ["full", "Full help", "AI does the main job of each tool, plus the extras: suggested job roles, help with your pitch video, reading an old CV you upload, and extra company research in Interview Prep."],
     ["essentials", "Essentials only", "AI does the main job of each tool and nothing more. This is where everyone starts."],
@@ -44,57 +46,61 @@
     s.textContent =
       ".cqai-dock{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9980;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font:16px/1.3 'DM Sans',system-ui,sans-serif}" +
       "body.cq-standalone .cqai-dock{bottom:calc(88px + env(safe-area-inset-bottom))}" +
-      ".cqai-dock button{font:inherit;cursor:pointer;border-radius:999px;box-shadow:0 4px 14px rgba(42,10,24,.22)}" +
+      ".cqai-dock button{font:inherit;cursor:pointer;border-radius:999px;box-shadow:0 4px 14px rgba(23,25,28,.22)}" +
       ".cqai-ask{display:flex;align-items:center;gap:8px;background:#17191C;color:#fff;border:0;padding:12px 18px 12px 12px;font-weight:700!important}" +
-      ".cqai-ask img{width:26px;height:26px;border-radius:50%;background:#fff;padding:2px}" +
-      ".cqai-chip{background:#fff;color:#17191C;border:2px solid #F3C6D7;padding:7px 13px;font-size:14px!important}" +
+      ".cqai-mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;flex:none}.cqai-mark svg{width:21px;height:auto;display:block}" +
+      ".cqai-chip{background:#fff;color:#17191C;border:2px solid #DDCCFA;padding:7px 13px;font-size:14px!important}" +
       ".cqai-chip b{font-weight:800}" +
-      ".cqai-dock button:focus-visible,.cqai-box :focus-visible,.cqai-panel :focus-visible{outline:3px solid #C2185B;outline-offset:2px}" +
-      ".cqai-back{position:fixed;inset:0;z-index:99990;background:rgba(42,10,24,.6);display:flex;align-items:center;justify-content:center;padding:16px}" +
+      ".cqai-dock button:focus-visible,.cqai-box :focus-visible,.cqai-panel :focus-visible{outline:3px solid #5B21B6;outline-offset:2px}" +
+      ".cqai-back{position:fixed;inset:0;z-index:99990;background:rgba(23,25,28,.6);display:flex;align-items:center;justify-content:center;padding:16px}" +
       ".cqai-box{background:#fff;color:#17191C;border-radius:22px;padding:22px 22px 18px;max-width:480px;width:100%;max-height:92vh;overflow:auto;font:16px/1.5 'DM Sans',system-ui,sans-serif}" +
       ".cqai-box h2{font:800 26px/1.1 'Bricolage Grotesque','DM Sans',sans-serif;letter-spacing:-.02em;margin:0 0 8px;color:#17191C}" +
-      ".cqai-box p{margin:0 0 14px}.cqai-box .small{font-size:14px;color:#5B4450}" +
-      ".cqai-opt{display:flex;gap:12px;align-items:flex-start;border:2px solid #F0E1E8;border-radius:14px;padding:10px 14px;margin:0 0 8px;cursor:pointer;font-weight:400}" +
-      ".cqai-opt:has(input:checked){border-color:#C2185B;background:#FFF5F9}" +
-      ".cqai-opt input{margin-top:4px;width:20px;height:20px;accent-color:#C2185B;flex:none}" +
-      ".cqai-opt b{display:block;font-size:17px}.cqai-opt span{font-size:14.5px;color:#4A3540}" +
+      ".cqai-box p{margin:0 0 14px}.cqai-box .small{font-size:14px;color:#5F5670}" +
+      ".cqai-opt{display:flex;gap:12px;align-items:flex-start;border:2px solid #E8E0F5;border-radius:14px;padding:10px 14px;margin:0 0 8px;cursor:pointer;font-weight:400}" +
+      ".cqai-opt:has(input:checked){border-color:#5B21B6;background:#F8F4FF}" +
+      ".cqai-opt input{margin-top:4px;width:20px;height:20px;accent-color:#5B21B6;flex:none}" +
+      ".cqai-opt b{display:block;font-size:17px}.cqai-opt span{font-size:14.5px;color:#463F55}" +
       ".cqai-now{display:inline-block;font-size:12px;font-weight:700;background:#17191C;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}" +
-      ".cqai-skip{display:flex;gap:10px;align-items:flex-start;margin:14px 0 16px;font-size:15px}.cqai-skip input{width:20px;height:20px;accent-color:#C2185B;flex:none;margin-top:1px}" +
+      ".cqai-skip{display:flex;gap:10px;align-items:flex-start;margin:14px 0 16px;font-size:15px}.cqai-skip input{width:20px;height:20px;accent-color:#5B21B6;flex:none;margin-top:1px}" +
       ".cqai-go{display:block;width:100%;background:#17191C;color:#fff;border:0;border-radius:999px;padding:15px 20px;font:700 17px/1.2 'DM Sans',system-ui,sans-serif;cursor:pointer}" +
-      ".cqai-box a,.cqai-panel a{color:#AD1457;font-weight:700}" +
+      ".cqai-box a,.cqai-panel a{color:#5B21B6;font-weight:700}" +
       ".cqai-go{position:sticky;bottom:0;box-shadow:0 -10px 12px 4px #fff}" +
-      ".cqai-panel{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99980;width:min(420px,calc(100vw - 28px));height:min(620px,calc(100vh - 28px));background:#fff;color:#17191C;border-radius:20px;box-shadow:0 12px 40px rgba(42,10,24,.35);display:flex;flex-direction:column;overflow:hidden;font:16px/1.5 'DM Sans',system-ui,sans-serif}" +
+      ".cqai-panel{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99980;width:min(420px,calc(100vw - 28px));height:min(620px,calc(100vh - 28px));background:#fff;color:#17191C;border-radius:20px;box-shadow:0 12px 40px rgba(23,25,28,.35);display:flex;flex-direction:column;overflow:hidden;font:16px/1.5 'DM Sans',system-ui,sans-serif}" +
       "body.cq-standalone .cqai-panel{bottom:calc(84px + env(safe-area-inset-bottom));height:min(620px,calc(100vh - 110px))}" +
-      ".cqai-top{display:flex;align-items:center;gap:10px;background:#17191C;color:#fff;padding:12px 14px}.cqai-top img{width:30px;height:30px;border-radius:50%;background:#fff;padding:2px}" +
+      ".cqai-top{display:flex;align-items:center;gap:10px;background:#17191C;color:#fff;padding:12px 14px}" +
       ".cqai-top h2{font:800 20px/1 'Bricolage Grotesque','DM Sans',sans-serif;margin:0;flex:1;color:#fff}" +
       ".cqai-top button{background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:2px 6px}" +
       ".cqai-log{flex:1;overflow:auto;padding:14px}" +
       ".cqai-msg{margin:0 0 10px;padding:10px 13px;border-radius:14px;white-space:pre-wrap;max-width:88%}" +
-      ".cqai-msg.them{background:#FCEFF4}.cqai-msg.you{background:#17191C;color:#fff;margin-left:auto}" +
+      ".cqai-msg.them{background:#F6F1FF}.cqai-msg.you{background:#17191C;color:#fff;margin-left:auto}" +
       ".cqai-msg.err{background:#FFF4E5;border:1px solid #F5C27A}" +
-      ".cqai-sugs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.cqai-sugs button{background:#fff;border:1.5px solid #F3C6D7;border-radius:999px;padding:6px 11px;font:14px/1.3 'DM Sans',system-ui,sans-serif;color:#17191C;cursor:pointer;text-align:left}" +
-      ".cqai-form{border-top:1px solid #F0E1E8;padding:10px 12px}.cqai-form .row{display:flex;gap:8px;align-items:flex-end}" +
-      ".cqai-form textarea{flex:1;min-height:46px;max-height:120px;resize:vertical;border:1.5px solid #E7D3DC;border-radius:12px;padding:10px;font:16px/1.4 'DM Sans',system-ui,sans-serif;color:#17191C;background:#fff}" +
-      ".cqai-form .send{background:#C2185B;color:#fff;border:0;border-radius:12px;padding:12px 16px;font:700 16px/1 'DM Sans',system-ui,sans-serif;cursor:pointer}" +
-      ".cqai-note{font-size:12.5px;color:#6B5560;margin:8px 2px 0}" +
-      ".cqai-guide details{border-bottom:1px solid #F0E1E8;padding:8px 0}.cqai-guide summary{cursor:pointer;font-weight:700}.cqai-guide h3{font:800 15px/1.2 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#AD1457;margin:16px 0 4px}" +
+      ".cqai-sugs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.cqai-sugs button{background:#fff;border:1.5px solid #DDCCFA;border-radius:999px;padding:6px 11px;font:14px/1.3 'DM Sans',system-ui,sans-serif;color:#17191C;cursor:pointer;text-align:left}" +
+      ".cqai-form{border-top:1px solid #E8E0F5;padding:10px 12px}.cqai-form .row{display:flex;gap:8px;align-items:flex-end}" +
+      ".cqai-form textarea{flex:1;min-height:46px;max-height:120px;resize:vertical;border:1.5px solid #DCD0EE;border-radius:12px;padding:10px;font:16px/1.4 'DM Sans',system-ui,sans-serif;color:#17191C;background:#fff}" +
+      ".cqai-form .send{background:#5B21B6;color:#fff;border:0;border-radius:999px;padding:13px 20px;font:700 16px/1 'DM Sans',system-ui,sans-serif;cursor:pointer}" +
+      ".cqai-note{font-size:12.5px;color:#5F5670;margin:8px 2px 0}" +
+      ".cqai-guide details{border-bottom:1px solid #E8E0F5;padding:8px 0}.cqai-guide summary{cursor:pointer;font-weight:700}.cqai-guide h3{font:800 15px/1.2 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#5B21B6;margin:16px 0 4px}" +
       ".cqai-guide p{margin:6px 0 4px}" +
-      ".cqai-off{background:#FCEFF4;border-radius:14px;padding:12px 14px;margin:0 0 6px}" +
-      ".cqai-link{background:none;border:0;padding:0;color:#AD1457;font:700 15px/1.4 'DM Sans',system-ui,sans-serif;text-decoration:underline;cursor:pointer}" +
+      ".cqai-off{background:#F6F1FF;border-radius:14px;padding:12px 14px;margin:0 0 6px}" +
+      ".cqai-link{background:none;border:0;padding:0;color:#5B21B6;font:700 15px/1.4 'DM Sans',system-ui,sans-serif;text-decoration:underline;cursor:pointer}" +
       "@media (max-width:560px){.cqai-panel{right:0;left:0;bottom:0;width:100%;height:85vh;border-radius:20px 20px 0 0}body.cq-standalone .cqai-panel{bottom:0;height:85vh}}" +
       // The tool pages style labels, headings and sections heavily; keep ours as designed.
       ".cqai-box *,.cqai-panel *,.cqai-dock *{text-transform:none!important;letter-spacing:normal!important;box-sizing:border-box}" +
       ".cqai-box,.cqai-box p,.cqai-box label,.cqai-box label span,.cqai-box label b,.cqai-box legend,.cqai-panel p,.cqai-panel summary{color:#17191C!important}" +
-      ".cqai-opt span,.cqai-box .small{color:#5B4450!important}" +
+      ".cqai-opt span,.cqai-box .small{color:#5F5670!important}" +
       ".cqai-box h2{color:#17191C!important}.cqai-now{color:#fff!important;letter-spacing:.02em!important}" +
       ".cqai-panel{padding:0!important;margin:0!important;border:0!important;background:#fff!important}" +
       "body .cqai-panel .cqai-top h2#cqai-ph{color:#fff!important;background:none!important}.cqai-log,body .cqai-panel form.cqai-form{background:#fff!important}" +
       "body .cqai-box label .cqai-now{color:#fff!important}" +
       "body .cqai-box label.cqai-opt,body .cqai-box label.cqai-skip{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:12px!important;margin-top:0!important}body .cqai-box label.cqai-opt>div{display:block!important}" +
       "body .cqai-box input[type=radio],body .cqai-box input[type=checkbox]{width:20px!important;height:20px!important;min-height:0!important;margin:3px 0 0!important;padding:0!important;flex:none!important;display:inline-block!important}" +
-      ".cqai-panel .cqai-msg.you{color:#fff!important}.cqai-guide h3{color:#AD1457!important}" +
+      ".cqai-panel .cqai-msg.you{color:#fff!important}.cqai-guide h3{color:#5B21B6!important}" +
       ".cqai-form .row{flex-wrap:wrap}.cqai-form textarea{flex:1 1 100%!important;width:100%!important}" +
       ".cqai-form .row>:not(textarea){flex:0 0 auto}.cqai-form .send{margin-left:auto}" +
+      // One look in every app, whatever colours the page itself uses (Neil, 25 Dec 2026).
+      "body .cqai-panel form.cqai-form textarea{border:1.5px solid #DCD0EE!important;box-shadow:none!important}" +
+      "body .cqai-panel form.cqai-form textarea:focus{outline:3px solid #5B21B6!important;outline-offset:1px!important;border-color:#5B21B6!important}" +
+      "body .cqai-panel .cqai-form .send{background:#5B21B6!important;color:#fff!important}body .cqai-panel a,body .cqai-panel .cqai-link{color:#5B21B6!important;text-decoration:underline!important}" +
       "@media print{.cqai-dock,.cqai-panel,.cqai-back{display:none!important}}";
     d.head.appendChild(s);
   }
@@ -110,7 +116,7 @@
     }
     var ask = d.createElement("button"); ask.type = "button"; ask.className = "cqai-ask";
     ask.setAttribute("aria-haspopup", "dialog");
-    ask.innerHTML = '<img src="/img/tcp-icon.png" alt="">Ask the assistant';
+    ask.innerHTML = '' + MARK + 'Ask the assistant';
     ask.addEventListener("click", openPanel);
     dock.appendChild(ask);
     d.body.appendChild(dock);
@@ -211,7 +217,7 @@
     panel = d.createElement("section"); panel.className = "cqai-panel";
     panel.setAttribute("role", "dialog"); panel.setAttribute("aria-labelledby", "cqai-ph");
     var off = st.level === "off";
-    panel.innerHTML = '<div class="cqai-top"><img src="/img/tcp-icon.png" alt=""><h2 id="cqai-ph">Ask the assistant</h2><button type="button" aria-label="Close Ask the assistant">×</button></div>' +
+    panel.innerHTML = '<div class="cqai-top">' + MARK + '<h2 id="cqai-ph">Ask the assistant</h2><button type="button" aria-label="Close Ask the assistant">×</button></div>' +
       '<div class="cqai-log" aria-live="polite"></div>' +
       (off ? "" : '<form class="cqai-form"><div class="row"><label for="cqai-q" class="sr-only" style="position:absolute;left:-9999px">Your question</label>' +
         '<textarea id="cqai-q" rows="2" maxlength="500" placeholder="Ask how to use any free tool"></textarea><button class="send" type="submit">Ask</button></div>' +

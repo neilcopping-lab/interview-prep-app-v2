@@ -7,7 +7,7 @@ function shell(badge, inner) {
   <div style="max-width:520px;margin:0 auto;background:#ffffff;border:1px solid #E9DCC8;border-radius:16px;padding:32px">
     <p style="margin:0 0 24px"><img src="https://cv.the-common-people.com/img/tcp-logo-email.png" width="133" height="50" alt="The Com’mon People" style="display:inline-block;border:0;vertical-align:middle"> <span style="font-size:11px;letter-spacing:2px;background:#17191C;color:#FFF3E2;padding:4px 10px;border-radius:99px;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-weight:bold">${esc(badge)}</span></p>
     ${inner}
-    <p style="font-size:13px;line-height:1.5;color:#5B5F66;margin:24px 0 0;border-top:1px solid #E9DCC8;padding-top:16px">The Com’mon People is run by Comquat Ventures UK Ltd. You're getting this because you have a Com’mon People account with this email address.</p>
+    <p style="font-size:13px;line-height:1.5;color:#5B5F66;margin:24px 0 0;border-top:1px solid #E9DCC8;padding-top:16px">The Com’mon People is run by Neil Copping. You're getting this because you have a Com’mon People account with this email address.</p>
   </div>
 </div>`;
 }

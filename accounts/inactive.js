@@ -42,7 +42,7 @@ function shell(inner) {
     <p style="margin:0 0 24px"><img src="https://cv.the-common-people.com/img/tcp-logo-email.png" width="133" height="50" alt="The Com’mon People" style="display:inline-block;border:0;vertical-align:middle"> <span style="font-size:11px;letter-spacing:2px;background:#17191C;color:#FFF3E2;padding:4px 10px;border-radius:99px;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-weight:bold">ACCOUNT</span></p>
     ${inner}
     ${SPAM_HTML}
-    <p style="font-size:13px;line-height:1.5;color:#5B5F66;margin:24px 0 0;border-top:1px solid #E9DCC8;padding-top:16px">The Com’mon People is run by Comquat Ventures UK Ltd. You're getting this because you have a Com’mon People account with this email address.</p>
+    <p style="font-size:13px;line-height:1.5;color:#5B5F66;margin:24px 0 0;border-top:1px solid #E9DCC8;padding-top:16px">The Com’mon People is run by Neil Copping. You're getting this because you have a Com’mon People account with this email address.</p>
   </div>
 </div>`;
 }
@@ -67,7 +67,7 @@ function warningEmail(name, closeOn) {
       `Yours will close on ${date}, and everything in it will be deleted, including your master CV and any saved CVs, cover letters and prep reports.\n\n` +
       `Want to keep it? Just sign in before then and it stays open: ${ACCOUNT_URL}\n\n` +
       `Happy for it to go? You don't need to do anything. If you'd like a copy of your documents first, sign in and use Download my data on your account page.\n\n` +
-      `The Com’mon People is run by Comquat Ventures UK Ltd.`,
+      `The Com’mon People is run by Neil Copping.`,
   };
 }
 
@@ -84,7 +84,7 @@ function closedEmail(name) {
     ),
     text:
       `${hi}\n\nAs we said in our email last month, your Com’mon People account hadn't been used for three years, so we've closed it and deleted everything in it, including your master CV and saved documents. We've also taken you off the emails you'd ticked.\n\n` +
-      `You're always welcome back. You can make a new free account whenever you like: ${SIGNUP_URL}\n\nThe Com’mon People is run by Comquat Ventures UK Ltd.`,
+      `You're always welcome back. You can make a new free account whenever you like: ${SIGNUP_URL}\n\nThe Com’mon People is run by Neil Copping.`,
   };
 }
 
